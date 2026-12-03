@@ -16,6 +16,7 @@ header{padding:20px;background:#141414;border-bottom:3px solid #ff1a1a;text-alig
 .sub{color:#a6a6a6;font-size:11px;margin-top:5px;font-family:Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
 main{max-width:650px;margin:auto;padding:18px;font-family:Arial,sans-serif}
 h2{font-size:20px;margin:8px 0 15px;text-transform:uppercase;letter-spacing:1px;color:#ff3333;border-left:4px solid #ff1a1a;padding-left:10px}
+h3{font-size:15px;margin:0 0 8px;text-transform:uppercase;color:#fff;letter-spacing:0.5px}
 .card{background:#171717;border:1px solid #2a2a2a;border-radius:12px;padding:17px;margin-bottom:15px;box-shadow:0 4px 10px rgba(0,0,0,0.5)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{background:#222;padding:15px;border-radius:10px;border-left:3px solid #ff1a1a;position:relative}
@@ -25,14 +26,14 @@ h2{font-size:20px;margin:8px 0 15px;text-transform:uppercase;letter-spacing:1px;
 nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:20px}
 nav button{background:#222;color:#bbb;border:1px solid #333;padding:11px 2px;border-radius:8px;font-size:11px;font-weight:bold;text-transform:uppercase;cursor:pointer}
 nav button.active{background:#ff1a1a;color:#fff;border-color:#ff1a1a;box-shadow:0 0 10px rgba(255,26,26,0.4)}
-input,select{width:100%;padding:12px;background:#0d0d0d;border:1px solid #444;border-radius:8px;color:white;margin:6px 0 13px;font-size:15px;font-family:Arial,sans-serif}
+input,select{width:100%;padding:11px;background:#0d0d0d;border:1px solid #444;border-radius:8px;color:white;margin:5px 0 12px;font-size:14px;font-family:Arial,sans-serif}
 input:focus,select:focus{border-color:#ff1a1a;outline:none}
 label{font-size:12px;color:#ccc;text-transform:uppercase;letter-spacing:0.5px;font-weight:bold}
 button.primary{width:100%;padding:14px;background:#ff1a1a;color:#fff;border:0;border-radius:8px;font-weight:bold;font-size:14px;margin-top:5px;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 6px rgba(255,26,26,0.3)}
 button.primary:active{transform:scale(0.98)}
 button.secondary{padding:9px 12px;background:#2a2a2a;color:#eee;border:1px solid #444;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold}
 button.secondary.active-mode{background:#ff1a1a;color:#fff;border-color:#ff1a1a}
-button.danger{padding:4px 8px;background:#ff1a1a22;color:#ff3333;border:1px solid #ff1a1a44;border-radius:6px;cursor:pointer;font-size:11px;text-transform:uppercase}
+button.danger{padding:5px 9px;background:#ff1a1a22;color:#ff3333;border:1px solid #ff1a1a44;border-radius:6px;cursor:pointer;font-size:11px;text-transform:uppercase}
 .item{padding:14px 0;border-bottom:1px solid #2a2a2a;display:flex;justify-content:space-between;align-items:center}
 .item:last-child{border:0}
 .item-info{flex-grow:1;padding-right:10px}
@@ -43,7 +44,20 @@ button.danger{padding:4px 8px;background:#ff1a1a22;color:#ff3333;border:1px soli
 .timer-sub{text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#ff3333;margin-bottom:8px}
 .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
 .timer-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.flex-between{display:flex;justify-content:space-between;align-items:center}
+.flex-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+.cal-day{background:#222;border:1px solid #333;border-radius:8px;padding:8px 3px;text-align:center;cursor:pointer;color:#ccc}
+.cal-day small{display:block;font-size:10px;text-transform:uppercase;color:#999}
+.cal-day strong{display:block;font-size:12px;margin-top:3px;color:#fff}
+.cal-day.has-rutina{border-bottom:3px solid #ff1a1a}
+.cal-day.selected{background:#ff1a1a;border-color:#ff1a1a;color:#fff}
+.cal-day.selected small,.cal-day.selected strong{color:#fff}
+.ex-card{background:#121212;border:1px solid #2e2e2e;border-left:3px solid #ff1a1a;border-radius:10px;padding:12px;margin-bottom:10px}
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ex-grid input{margin:3px 0 6px;padding:9px;font-size:13px}
+.ex-grid label{font-size:10px}
+.ex-timer{background:#1c1414;border:1px solid #522020;border-radius:8px;padding:10px;margin-top:8px;text-align:center}
+.ex-timer-val{font-size:28px;font-family:'Impact',sans-serif;color:#ff3333;letter-spacing:1px;margin:4px 0 8px}
 </style>
 </head>
 <body>
@@ -86,22 +100,38 @@ button.danger{padding:4px 8px;background:#ff1a1a22;color:#ff3333;border:1px soli
  </section>
 
  <section id="entreno" class="hidden">
-  <h2>Registrar ejercicio</h2>
+  <h2>Calendario · Semana 3</h2>
+  <div class="card">
+   <div class="cal-grid" id="calendarioSemana"></div>
+   <div id="detalleDiaCalendario"></div>
+  </div>
+
+  <h2>Sesión en curso</h2>
+  <div class="card">
+   <div class="flex-between" style="margin-bottom:10px">
+    <h3 id="tituloSesionActiva" style="margin:0;color:#ff3333">Sin sesión iniciada</h3>
+    <button type="button" class="danger" onclick="limpiarSesion()">Limpiar</button>
+   </div>
+   <div id="sesion" class="muted">Toca un día del calendario y presiona INICIAR ENTRENAMIENTO, o agrega un ejercicio manual abajo.</div>
+   <button type="button" class="primary" style="margin-top:15px" onclick="finalizar()">FINALIZAR Y GUARDAR ENTRENAMIENTO</button>
+  </div>
+
+  <h2>Agregar ejercicio extra</h2>
   <div class="card">
    <label>Nombre del ejercicio</label>
    <input id="ejercicio" placeholder="Ej: Press de banca plano">
    <label>Peso utilizado (kg)</label>
-   <input id="carga" type="number" step="0.5" placeholder="Ej: 50">
+   <input id="carga" type="number" step="0.5" placeholder="Ej: 14">
    <label>Series</label>
-   <input id="series" type="number" placeholder="Ej: 4">
-   <label>Repeticiones por serie</label>
-   <input id="reps" placeholder="Ej: 12 / 10 / 8 / 8">
-   <button type="button" class="primary" onclick="guardarEjercicio()">AGREGAR AL ENTRENAMIENTO</button>
-  </div>
-  <div class="card">
-   <h2>Sesión actual</h2>
-   <div id="sesion" class="muted">Aún no has agregado ejercicios.</div>
-   <button type="button" class="primary" style="margin-top:15px" onclick="finalizar()">FINALIZAR Y GUARDAR ENTRENAMIENTO</button>
+   <input id="series" type="number" placeholder="Ej: 3">
+   <label>Repeticiones / registro</label>
+   <input id="reps" placeholder="Ej: 12 / 12 / 12">
+   <label>¿Lleva cronómetro?</label>
+   <select id="conCrono">
+    <option value="no">No</option>
+    <option value="si">Sí (cronómetro integrado)</option>
+   </select>
+   <button type="button" class="secondary" style="width:100%;padding:12px" onclick="guardarEjercicio()">+ AGREGAR A LA SESIÓN</button>
   </div>
  </section>
 
@@ -178,7 +208,187 @@ let entrenamientos=leer("ft_entrenamientos",[]);
 let pautas=leer("dp_pautas",[]);
 let metaPeso=Number(localStorage.getItem("dp_meta_peso")??62);
 let sesion=[];
+let nombreSesionActiva="";
 
+/* --- RUTINAS SEMANA 3 --- */
+const RUTINAS_SEMANA_3={
+ lun:{
+  dia:"Lunes",
+  titulo:"LUNES — EMPUJE",
+  meta:"3 series · 8-12 reps (Flexiones 10-15)",
+  ejercicios:[
+   {nombre:"Press de pecho con mancuernas (7 kg c/u · 14 kg total)",carga:14,series:3,reps:"12 / 12 / 12",nota:"Obj: 8-12 reps",crono:false},
+   {nombre:"Flexiones (estilo Myke)",carga:0,series:3,reps:"15 / 12 / 12",nota:"Obj: 10-15 reps · corporal",crono:false},
+   {nombre:"Press militar con mancuernas (7 kg c/u)",carga:7,series:3,reps:"12 / 12 / 12",nota:"Obj: 8-12 reps",crono:false},
+   {nombre:"Elevaciones laterales (4 kg c/u · 8 kg total)",carga:8,series:3,reps:"12 / 12 / 12",nota:"Obj: 12-15 reps",crono:false},
+   {nombre:"Extensión de tríceps (7 kg a 2 manos)",carga:7,series:3,reps:"12 / 12 / 12",nota:"Obj: 10-12 reps",crono:false}
+  ]
+ },
+ mar:{
+  dia:"Martes",
+  titulo:"MARTES — TIRÓN",
+  meta:"Dominadas 4x6-10 · Remo/Curl 3x8-12 · Martillo 2x10-12",
+  ejercicios:[
+   {nombre:"Dominadas",carga:0,series:4,reps:"",nota:"Obj: 4 series de 6-10 reps · corporal",crono:false},
+   {nombre:"Remo con barra (18 kg total)",carga:18,series:3,reps:"",nota:"Obj: 3 series de 8-12 reps",crono:false},
+   {nombre:"Remo con mancuerna (7 kg c/u)",carga:7,series:3,reps:"",nota:"Obj: 3 series de 10-12 por brazo",crono:false},
+   {nombre:"Curl de bíceps (8 kg c/u · o 7 kg)",carga:8,series:3,reps:"",nota:"Obj: 3 series de 10-12 reps",crono:false},
+   {nombre:"Curl martillo (7 kg c/u)",carga:7,series:2,reps:"",nota:"Obj: 2 series de 10-12 reps",crono:false}
+  ]
+ },
+ mie:{dia:"Miércoles",titulo:"MIÉRCOLES — DESCANSO / RECUPERACIÓN",meta:"Recuperación activa o movilidad",ejercicios:[]},
+ jue:{
+  dia:"Jueves",
+  titulo:"JUEVES — PIERNAS Y ABDOMEN",
+  meta:"Sentadilla 4x8-12 · RDL/Zancadas/Hip Thrust 3x8-12 · Plancha 3x30-45s",
+  ejercicios:[
+   {nombre:"Sentadilla con dos mancuernas (8 kg c/u · 16 kg total)",carga:16,series:4,reps:"",nota:"Obj: 4 series de 8-12 reps",crono:false},
+   {nombre:"Peso muerto rumano con barra (20 kg total)",carga:20,series:3,reps:"",nota:"Obj: 3 series de 8-12 reps",crono:false},
+   {nombre:"Zancadas con mancuernas (7 kg c/u · 14 kg total)",carga:14,series:3,reps:"",nota:"Obj: 3 series de 10 por pierna",crono:false},
+   {nombre:"Hip thrust con barra (18 kg total)",carga:18,series:3,reps:"",nota:"Obj: 3 series de 10-12 reps",crono:false},
+   {nombre:"Plancha abdominal",carga:0,series:3,reps:"",nota:"Obj: 3 series de 30-45 segundos",crono:true}
+  ]
+ },
+ vie:{dia:"Viernes",titulo:"VIERNES — DESCANSO / RECUPERACIÓN",meta:"Recuperación o ajuste de pautas",ejercicios:[]},
+ sab:{
+  dia:"Sábado",
+  titulo:"SÁBADO — CUERPO COMPLETO",
+  meta:"Press 3x8-12 · Dominadas 3x6-10 · Búlgara 2x10/pierna · Laterales 3x12-15",
+  ejercicios:[
+   {nombre:"Press de pecho con mancuernas (8 kg c/u · 16 kg total)",carga:16,series:3,reps:"",nota:"Obj: 3 series de 8-12 reps",crono:false},
+   {nombre:"Dominadas",carga:0,series:3,reps:"",nota:"Obj: 3 series de 6-10 reps · corporal",crono:false},
+   {nombre:"Sentadilla búlgara (4 kg c/u · 8 kg total)",carga:8,series:2,reps:"",nota:"Obj: 2 series de 10 por pierna",crono:false},
+   {nombre:"Elevaciones laterales (4 kg c/u · 8 kg total)",carga:8,series:3,reps:"",nota:"Obj: 3 series de 12-15 reps",crono:false},
+   {nombre:"Curl de bíceps (8 kg c/u · o 7 kg)",carga:8,series:2,reps:"",nota:"Obj: 2 series de 10-12 reps",crono:false},
+   {nombre:"Extensión de tríceps (7 kg a 2 manos)",carga:7,series:2,reps:"",nota:"Obj: 2 series de 10-12 reps",crono:false}
+  ]
+ },
+ dom:{dia:"Domingo",titulo:"DOMINGO — DESCANSO",meta:"Descanso y preparación de la semana",ejercicios:[]}
+};
+
+const ORDEN_DIAS=["lun","mar","mie","jue","vie","sab","dom"];
+const MAP_JS_DIA={0:"dom",1:"lun",2:"mar",3:"mie",4:"jue",5:"vie",6:"sab"};
+let diaSeleccionado=MAP_JS_DIA[new Date().getDay()]||"lun";
+
+/* --- CRONÓMETRO POR EJERCICIO --- */
+let cronosEjercicio={};
+
+function toggleCronoEjercicio(index){
+ if(!sesion[index])return;
+ sesion[index].crono=!sesion[index].crono;
+ if(!sesion[index].crono && cronosEjercicio[index]?.interval){
+  clearInterval(cronosEjercicio[index].interval);
+  cronosEjercicio[index].running=false;
+ }
+ actualizar();
+}
+
+function iniciarCronoEjercicio(index){
+ if(!cronosEjercicio[index]) cronosEjercicio[index]={seg:0,running:false,interval:null};
+ if(cronosEjercicio[index].running)return;
+ cronosEjercicio[index].running=true;
+ cronosEjercicio[index].interval=setInterval(()=>{
+  cronosEjercicio[index].seg++;
+  const el=document.getElementById("exTimerVal_"+index);
+  if(el) el.textContent=formatearTiempo(cronosEjercicio[index].seg);
+ },1000);
+ actualizar();
+}
+
+function pausarCronoEjercicio(index){
+ if(!cronosEjercicio[index])return;
+ clearInterval(cronosEjercicio[index].interval);
+ cronosEjercicio[index].running=false;
+ actualizar();
+}
+
+function reiniciarCronoEjercicio(index){
+ if(!cronosEjercicio[index]) cronosEjercicio[index]={seg:0,running:false,interval:null};
+ clearInterval(cronosEjercicio[index].interval);
+ cronosEjercicio[index].running=false;
+ cronosEjercicio[index].seg=0;
+ actualizar();
+}
+
+function resetCronosEjercicio(){
+ Object.keys(cronosEjercicio).forEach(k=>{
+  if(cronosEjercicio[k]?.interval) clearInterval(cronosEjercicio[k].interval);
+ });
+ cronosEjercicio={};
+}
+
+/* --- CALENDARIO Y SESIÓN --- */
+function seleccionarDia(key){
+ diaSeleccionado=key;
+ renderCalendario();
+}
+
+function iniciarRutinaDia(key){
+ const r=RUTINAS_SEMANA_3[key];
+ if(!r)return;
+ resetCronosEjercicio();
+ nombreSesionActiva=r.titulo;
+ sesion=r.ejercicios.map((e,idx)=>{
+  if(e.crono) cronosEjercicio[idx]={seg:0,running:false,interval:null};
+  return {
+   nombre:e.nombre,
+   carga:e.carga,
+   series:e.series,
+   reps:e.reps,
+   nota:e.nota||"",
+   crono:!!e.crono
+  };
+ });
+ actualizar();
+ document.getElementById("tituloSesionActiva").scrollIntoView({behavior:"smooth"});
+}
+
+function limpiarSesion(){
+ if(sesion.length && !confirm("¿Limpiar la sesión actual?"))return;
+ resetCronosEjercicio();
+ sesion=[];
+ nombreSesionActiva="";
+ actualizar();
+}
+
+function actualizarCampoSesion(index,campo,valor){
+ if(!sesion[index])return;
+ if(campo==="carga") sesion[index].carga=Number(valor);
+ else if(campo==="series") sesion[index].series=Number(valor);
+ else if(campo==="reps") sesion[index].reps=valor;
+}
+
+function renderCalendario(){
+ const grid=document.getElementById("calendarioSemana");
+ const det=document.getElementById("detalleDiaCalendario");
+ grid.innerHTML=ORDEN_DIAS.map(k=>{
+  const r=RUTINAS_SEMANA_3[k];
+  const tiene=r.ejercicios.length>0;
+  const sel=k===diaSeleccionado;
+  return `<div class="cal-day ${tiene?"has-rutina":""} ${sel?"selected":""}" onclick="seleccionarDia('${k}')">
+   <small>${r.dia.slice(0,3)}</small>
+   <strong>${tiene?r.dia.slice(0,3):"Desc"}</strong>
+  </div>`;
+ }).join("");
+
+ const r=RUTINAS_SEMANA_3[diaSeleccionado];
+ if(r.ejercicios.length){
+  det.innerHTML=`
+   <h3>${r.titulo}</h3>
+   <p class="muted" style="margin:0 0 10px">${r.meta}</p>
+   <div class="muted" style="margin-bottom:12px">${r.ejercicios.map((e,i)=>`<div>${i+1}. <b>${e.nombre}</b> · ${e.series} series${e.reps?` · <i>${e.reps}</i>`:""}</div>`).join("")}</div>
+   <button type="button" class="primary" onclick="iniciarRutinaDia('${diaSeleccionado}')">INICIAR ENTRENAMIENTO</button>
+  `;
+ }else{
+  det.innerHTML=`
+   <h3>${r.titulo}</h3>
+   <p class="muted" style="margin:0 0 12px">${r.meta}</p>
+   <button type="button" class="secondary" style="width:100%" onclick="iniciarRutinaDia('lun')">CARGAR RUTINA DE LUNES (EMPUJE)</button>
+  `;
+ }
+}
+
+/* --- CRONÓMETRO PAUTAS --- */
 let modoCrono="pausa";
 let metaSegundosPausa=90;
 let segundosActuales=90;
@@ -212,240 +422,3 @@ function renderCrono(){
 }
 
 function setModoCrono(nuevoModo){
- clearInterval(intervaloCrono);
- intervaloCrono=null;
- modoCrono=nuevoModo;
- document.getElementById("btnModoPausa").classList.toggle("active-mode",modoCrono==="pausa");
- document.getElementById("btnModoSostenido").classList.toggle("active-mode",modoCrono==="sostenido");
- document.getElementById("controlesPausa").classList.toggle("hidden",modoCrono!=="pausa");
- if(modoCrono==="pausa"){
-  segundosActuales=metaSegundosPausa;
-  document.getElementById("estadoCrono").textContent="PAUSA / DESCANSO · LISTO";
- }else{
-  segundosActuales=0;
-  document.getElementById("estadoCrono").textContent="TIEMPO SOSTENIDO · LISTO";
- }
- renderCrono();
-}
-
-function setSegundosPausa(seg){
- if(!seg||seg<1)return;
- clearInterval(intervaloCrono);
- intervaloCrono=null;
- metaSegundosPausa=Math.floor(seg);
- document.getElementById("segPersonalizado").value=metaSegundosPausa;
- if(modoCrono==="pausa"){
-  segundosActuales=metaSegundosPausa;
-  document.getElementById("estadoCrono").textContent="PAUSA / DESCANSO · LISTO";
-  renderCrono();
- }
-}
-
-function iniciarCrono(){
- if(intervaloCrono)return;
- if(modoCrono==="pausa"&&segundosActuales<=0){
-  segundosActuales=metaSegundosPausa;
- }
- document.getElementById("estadoCrono").textContent=modoCrono==="pausa"?"PAUSA EN CURSO...":"SOSTENIENDO TIEMPO...";
- intervaloCrono=setInterval(()=>{
-  if(modoCrono==="pausa"){
-   segundosActuales--;
-   renderCrono();
-   if(segundosActuales<=0){
-    clearInterval(intervaloCrono);
-    intervaloCrono=null;
-    document.getElementById("estadoCrono").textContent="¡TIEMPO DE PAUSA COMPLETADO!";
-    sonarAviso();
-   }
-  }else{
-   segundosActuales++;
-   renderCrono();
-  }
- },1000);
-}
-
-function pausarCrono(){
- clearInterval(intervaloCrono);
- intervaloCrono=null;
- document.getElementById("estadoCrono").textContent=modoCrono==="pausa"?"PAUSA DETENIDA":"SOSTENIDO DETENIDO";
-}
-
-function reiniciarCrono(){
- clearInterval(intervaloCrono);
- intervaloCrono=null;
- if(modoCrono==="pausa"){
-  segundosActuales=metaSegundosPausa;
-  document.getElementById("estadoCrono").textContent="PAUSA / DESCANSO · LISTO";
- }else{
-  segundosActuales=0;
-  document.getElementById("estadoCrono").textContent="TIEMPO SOSTENIDO · LISTO";
- }
- renderCrono();
-}
-
-function guardarPauta(){
- let titulo=document.getElementById("pautaTitulo").value.trim();
- let detalle=document.getElementById("pautaDetalle").value.trim();
- if(!titulo){alert("Escribe el nombre del ejercicio o pauta.");return}
- pautas.unshift({id:Date.now(),titulo,detalle});
- localStorage.setItem("dp_pautas",JSON.stringify(pautas));
- document.getElementById("pautaTitulo").value="";
- document.getElementById("pautaDetalle").value="";
- actualizar();
-}
-
-function borrarPauta(id){
- if(confirm("¿Eliminar esta pauta?")){
-  pautas=pautas.filter(p=>p.id!==id);
-  localStorage.setItem("dp_pautas",JSON.stringify(pautas));
-  actualizar();
- }
-}
-
-function guardarDatos(){
- localStorage.setItem("ft_pesos",JSON.stringify(pesos));
- localStorage.setItem("ft_entrenamientos",JSON.stringify(entrenamientos));
- localStorage.setItem("dp_meta_peso",metaPeso);
- localStorage.setItem("dp_pautas",JSON.stringify(pautas));
-}
-
-function tab(id,btn){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- actualizar();
-}
-
-function cambiarMeta(){
- let nueva=Number(prompt("¿Cuál es tu peso objetivo (kg)?",metaPeso));
- if(nueva&&nueva>30&&nueva<200){
-  metaPeso=nueva;
-  guardarDatos();
-  actualizar();
- }else if(nueva){
-  alert("Por favor introduce un peso realista.");
- }
-}
-
-function guardarEjercicio(){
- let nombre=document.getElementById("ejercicio").value.trim();
- let carga=Number(document.getElementById("carga").value);
- let series=Number(document.getElementById("series").value);
- let reps=document.getElementById("reps").value.trim();
- if(!nombre||!reps||!series||carga<0){alert("Completa todos los datos del ejercicio.");return}
- sesion.push({nombre,carga,series,reps});
- document.getElementById("ejercicio").value="";
- document.getElementById("carga").value="";
- document.getElementById("series").value="";
- document.getElementById("reps").value="";
- actualizar();
-}
-
-function borrarEjercicioSesion(index){
- if(confirm("¿Eliminar este ejercicio de la sesión actual?")){
-  sesion.splice(index,1);
-  actualizar();
- }
-}
-
-function finalizar(){
- if(!sesion.length){alert("Agrega al menos un ejercicio primero.");return}
- entrenamientos.unshift({
-  id:Date.now(),
-  fecha:new Date().toLocaleString("es-CL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}),
-  ejercicios:[...sesion]
- });
- sesion=[];
- guardarDatos();
- actualizar();
- alert("¡Entrenamiento completado y guardado!");
-}
-
-function borrarEntrenamiento(id){
- if(confirm("¿Seguro que quieres eliminar este entrenamiento por completo?")){
-  entrenamientos=entrenamientos.filter(t=>t.id!==id);
-  guardarDatos();
-  actualizar();
- }
-}
-
-function guardarPeso(){
- let valor=Number(document.getElementById("nuevoPeso").value);
- if(!valor||valor<20||valor>300){alert("Ingresa un peso válido.");return}
- pesos.unshift({
-  id:Date.now(),
-  valor,
-  fecha:new Date().toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit",year:"numeric"})
- });
- document.getElementById("nuevoPeso").value="";
- guardarDatos();
- actualizar();
- alert("¡Peso corporal actualizado!");
-}
-
-function borrarPeso(id){
- if(pesos.length<=1){alert("Debes mantener al menos un peso de referencia.");return}
- if(confirm("¿Seguro que quieres eliminar este registro de peso?")){
-  pesos=pesos.filter(p=>p.id!==id&&(p.fecha!=="Referencia inicial"||p.valor!==id));
-  guardarDatos();
-  actualizar();
- }
-}
-
-function actualizar(){
- let actual=pesos[0]?.valor??56.6;
- document.getElementById("actual").textContent=actual.toFixed(1)+" kg";
- document.getElementById("pesoGrande").textContent=actual.toFixed(1)+" kg";
- document.getElementById("objetivo").textContent=metaPeso.toFixed(1)+" kg";
-
- let diff=metaPeso-actual;
- document.getElementById("faltan").textContent=diff>0?diff.toFixed(1)+" kg":"¡META LOGRADA!";
- document.getElementById("total").textContent=entrenamientos.length;
- document.getElementById("ultimo").textContent=entrenamientos.length?entrenamientos[0].fecha:"Sin entrenamientos registrados.";
-
- document.getElementById("sesion").innerHTML=sesion.length?
- sesion.map((e,i)=>`
-  <div class="item">
-   <div class="item-info">
-    <b>${e.nombre}</b><br>
-    <span class="muted">${e.carga} kg · ${e.series} series · ${e.reps} reps</span>
-   </div>
-   <button type="button" class="danger" onclick="borrarEjercicioSesion(${i})">X</button>
-  </div>`).join(""):"Aún no has agregado ejercicios.";
-
- document.getElementById("listaPautas").innerHTML=pautas.length?
- pautas.map(p=>`
-  <div class="item">
-   <div class="item-info">
-    <b>${p.titulo}</b><br>
-    <span class="muted">${p.detalle||"Sin detalle adicional"}</span>
-   </div>
-   <button type="button" class="danger" onclick="borrarPauta(${p.id})">Borrar</button>
-  </div>`).join(""):"Aún no has guardado pautas.";
-
- document.getElementById("pesosLista").innerHTML=pesos.map(p=>`
-  <div class="item">
-   <div class="item-info">
-    <b>${p.valor} kg</b><br>
-    <span class="muted">${p.fecha}</span>
-   </div>
-   ${p.fecha!=="Referencia inicial"?`<button type="button" class="danger" onclick="borrarPeso(${p.id})">Borrar</button>`:""}
-  </div>`).join("");
-
- document.getElementById("listaHistorial").innerHTML=entrenamientos.length?
- entrenamientos.map(t=>`
-  <div class="card" style="margin:0 0 10px 0;border-left:3px solid #ff1a1a">
-   <div class="flex-between" style="border-bottom:1px solid #333;padding-bottom:8px;margin-bottom:8px">
-    <b>📅 ${t.fecha}</b>
-    <button type="button" class="danger" onclick="borrarEntrenamiento(${t.id})">Eliminar</button>
-   </div>
-   ${t.ejercicios.map(e=>`<p style="margin:4px 0;font-size:14px">🏋️ <b>${e.nombre}</b>: ${e.carga}kg · ${e.series} series · (${e.reps})</p>`).join("")}
-  </div>`).join(""):"<div class='muted'>No hay sesiones guardadas todavía.</div>";
-}
-
-renderCrono();
-actualizar();
-</script>
-</body>
-</html>
