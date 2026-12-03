@@ -1,49 +1,67 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101411">
-<title>FIT TRACK</title>
+<meta name="theme-color" content="#0d0d0d">
+<title>DESARROLLO DE PERSONAJE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101411;color:#f4f4f0;font-family:Arial,sans-serif;padding-bottom:35px}
-header{padding:25px 20px;background:#19211c;border-bottom:1px solid #303b32}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:#d5b46a}
-.sub{color:#9ba69c;font-size:12px;margin-top:5px}
-main{max-width:650px;margin:auto;padding:18px}
-h2{font-size:19px;margin:8px 0 15px}
-.card{background:#1b241e;border:1px solid #303d33;border-radius:15px;padding:17px;margin-bottom:15px}
+body{margin:0;background:#0d0d0d;color:#f5f5f5;font-family:'Impact', 'Arial Black', sans-serif;padding-bottom:35px}
+header{padding:20px;background:#141414;border-bottom:3px solid #ff1a1a;text-align:center;box-shadow:0 4px 15px rgba(255, 26, 26, 0.2)}
+.logo-container{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo-img{max-height:90px;margin-bottom:5px;filter:drop-shadow(0 0 8px rgba(255, 26, 26, 0.6))}
+.logo-text{font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#ffffff;text-shadow: 2px 2px 0px #ff1a1a, 4px 4px 0px #000;}
+.logo-text span{color:#ff1a1a}
+.sub{color:#a6a6a6;font-size:11px;margin-top:5px;font-family:Arial, sans-serif;letter-spacing:2px;text-transform:uppercase}
+main{max-width:650px;margin:auto;padding:18px;font-family:Arial, sans-serif}
+h2{font-size:20px;margin:8px 0 15px;text-transform:uppercase;letter-spacing:1px;color:#ff3333;border-left:4px solid #ff1a1a;padding-left:10px}
+.card{background:#171717;border:1px solid #2a2a2a;border-radius:12px;padding:17px;margin-bottom:15px;box-shadow:0 4px 10px rgba(0,0,0,0.5)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#202b23;padding:15px;border-radius:12px}
-.stat small{color:#aab3aa}
-.stat strong{display:block;font-size:25px;margin-top:8px;color:#d5b46a}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}
-nav button{background:#202b23;color:#c7d0c8;border:0;padding:12px 3px;border-radius:10px;font-size:12px}
-nav button.active{background:#d5b46a;color:#151812;font-weight:bold}
-input,select{width:100%;padding:13px;background:#101712;border:1px solid #435044;border-radius:9px;color:white;margin:6px 0 13px;font-size:15px}
-label{font-size:13px;color:#b9c3ba}
-button.primary{width:100%;padding:14px;background:#d5b46a;color:#171a14;border:0;border-radius:10px;font-weight:bold;font-size:15px;margin-top:5px}
-button.secondary{padding:10px;background:#303c32;color:white;border:0;border-radius:8px}
-.item{padding:12px 0;border-bottom:1px solid #354036}
+.stat{background:#222;padding:15px;border-radius:10px;border-left:3px solid #ff1a1a;position:relative}
+.stat small{color:#999;font-size:11px;text-transform:uppercase;letter-spacing:0.5px}
+.stat strong{display:block;font-size:24px;margin-top:8px;color:#ffffff;font-family:'Impact', sans-serif}
+.stat .edit-btn-inline{position:absolute;top:10px;right:10px;background:none;border:none;color:#ff3333;cursor:pointer;font-size:12px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:20px}
+nav button{background:#222;color:#bbb;border:1px solid #333;padding:11px 2px;border-radius:8px;font-size:11px;font-weight:bold;text-transform:uppercase;transition:0.2s}
+nav button.active{background:#ff1a1a;color:#fff;border-color:#ff1a1a;box-shadow:0 0 10px rgba(255, 26, 26, 0.4)}
+input,select,textarea{width:100%;padding:12px;background:#0d0d0d;border:1px solid #444;border-radius:8px;color:white;margin:6px 0 13px;font-size:15px;font-family:Arial, sans-serif}
+input:focus,select:focus,textarea:focus{border-color:#ff1a1a;outline:none}
+label{font-size:12px;color:#ccc;text-transform:uppercase;letter-spacing:0.5px;font-weight:bold}
+button.primary{width:100%;padding:14px;background:#ff1a1a;color:#fff;border:0;border-radius:8px;font-weight:bold;font-size:14px;margin-top:5px;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 6px rgba(255, 26, 26, 0.3);transition:0.2s}
+button.primary:active{transform:scale(0.98)}
+button.secondary{padding:9px 12px;background:#2a2a2a;color:#eee;border:1px solid #444;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold}
+button.secondary:hover{background:#3a3a3a}
+button.secondary.active-mode{background:#ff1a1a;color:#fff;border-color:#ff1a1a}
+button.danger{padding:4px 8px;background:#ff1a1a22;color:#ff3333;border:1px solid #ff1a1a44;border-radius:6px;cursor:pointer;font-size:11px;text-transform:uppercase}
+button.danger:hover{background:#ff1a1a44}
+.item{padding:14px 0;border-bottom:1px solid #2a2a2a;display:flex;justify-content:space-between;align-items:center}
 .item:last-child{border:0}
-.muted{color:#9ba69c;font-size:13px}
+.item-info{flex-grow:1;padding-right:10px}
+.muted{color:#888;font-size:13px}
 .hidden{display:none}
-.big{font-size:32px;font-weight:bold;color:#d5b46a}
+.big{font-size:36px;font-weight:bold;color:#ff1a1a;font-family:'Impact', sans-serif;text-shadow: 0 0 10px rgba(255, 26, 26, 0.3)}
+.timer-display{font-size:52px;font-weight:bold;color:#ffffff;font-family:'Impact', sans-serif;text-align:center;margin:12px 0;letter-spacing:2px;text-shadow:0 0 14px rgba(255, 26, 26, 0.45)}
+.timer-sub{text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#ff3333;margin-bottom:8px}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
+.timer-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.flex-between{display:flex;justify-content:space-between;align-items:center}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">FIT <span>TRACK</span></div>
+ <div class="logo-container">
+  <img class="logo-img" src="logo.png" onerror="this.style.display='none'" alt="DESARROLLO DE PERSONAJE">
+  <div class="logo-text">DESARROLLO <span>DE PERSONAJE</span></div>
+ </div>
  <div class="sub">TU ENTRENAMIENTO · TU EVOLUCIÓN</div>
 </header>
 <main>
  <nav>
   <button class="active" onclick="tab('inicio',this)">Inicio</button>
   <button onclick="tab('entreno',this)">Entrenar</button>
-  <button onclick="tab('peso',this)">Mi peso</button>
+  <button onclick="tab('pautas',this)">Pautas</button>
+  <button onclick="tab('peso',this)">Peso</button>
   <button onclick="tab('historial',this)">Historial</button>
  </nav>
 
@@ -51,17 +69,21 @@ button.secondary{padding:10px;background:#303c32;color:white;border:0;border-rad
   <h2>Tu progreso</h2>
   <div class="stats">
    <div class="stat"><small>Peso actual</small><strong id="actual">56.6 kg</strong></div>
-   <div class="stat"><small>Objetivo</small><strong>62 kg</strong></div>
+   <div class="stat">
+    <small>Objetivo</small>
+    <strong id="objetivo">62.0 kg</strong>
+    <button class="edit-btn-inline" onclick="cambiarMeta()">✏️</button>
+   </div>
    <div class="stat"><small>Entrenamientos</small><strong id="total">0</strong></div>
-   <div class="stat"><small>Faltan para tu meta</small><strong id="faltan">5.4 kg</strong></div>
+   <div class="stat"><small>Para la meta</small><strong id="faltan">5.4 kg</strong></div>
   </div>
   <div class="card" style="margin-top:15px">
-   <h2>¡A seguir progresando!</h2>
-   <p class="muted">Registra tus ejercicios y tu peso para ver cómo avanzas semana a semana.</p>
+   <h2>¡A por la mejor versión!</h2>
+   <p class="muted">Registra tus entrenamientos pesados, controla tus pausas y sostenidos, y sube tu peso corporal paso a paso.</p>
   </div>
   <div class="card">
    <h2>Último entrenamiento</h2>
-   <div id="ultimo" class="muted">Todavía no hay entrenamientos registrados.</div>
+   <div id="ultimo" class="muted">Sin entrenamientos registrados.</div>
   </div>
  </section>
 
@@ -69,106 +91,58 @@ button.secondary{padding:10px;background:#303c32;color:white;border:0;border-rad
   <h2>Registrar ejercicio</h2>
   <div class="card">
    <label>Nombre del ejercicio</label>
-   <input id="ejercicio" placeholder="Ej: Press de pecho">
+   <input id="ejercicio" placeholder="Ej: Press de banca plano">
    <label>Peso utilizado (kg)</label>
-   <input id="carga" type="number" step="0.5" placeholder="Ej: 7">
+   <input id="carga" type="number" step="0.5" placeholder="Ej: 50">
    <label>Series</label>
-   <input id="series" type="number" placeholder="Ej: 3">
+   <input id="series" type="number" placeholder="Ej: 4">
    <label>Repeticiones por serie</label>
-   <input id="reps" placeholder="Ej: 12 / 12 / 10">
-   <button class="primary" onclick="guardarEjercicio()">GUARDAR EJERCICIO</button>
+   <input id="reps" placeholder="Ej: 12 / 10 / 8 / 8">
+   <button class="primary" onclick="guardarEjercicio()">AGREGAR AL ENTRENAMIENTO</button>
   </div>
   <div class="card">
    <h2>Sesión actual</h2>
    <div id="sesion" class="muted">Aún no has agregado ejercicios.</div>
-   <button class="primary" onclick="finalizar()">FINALIZAR ENTRENAMIENTO</button>
+   <button class="primary" style="margin-top:15px" onclick="finalizar()">FINALIZAR Y GUARDAR ENTRENAMIENTO</button>
   </div>
  </section>
 
- <section id="peso" class="hidden">
-  <h2>Control de peso</h2>
+ <section id="pautas" class="hidden">
+  <h2>Cronómetro de pautas</h2>
   <div class="card">
-   <div class="muted">Tu último peso registrado</div>
-   <div class="big" id="pesoGrande">56.6 kg</div>
-   <label>Nuevo peso corporal (kg)</label>
-   <input id="nuevoPeso" type="number" step="0.1" placeholder="Ej: 56.8">
-   <button class="primary" onclick="guardarPeso()">GUARDAR PESO</button>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+    <button id="btnModoPausa" class="secondary active-mode" onclick="setModoCrono('pausa')">PAUSA (REGRESIVA)</button>
+    <button id="btnModoSostenido" class="secondary" onclick="setModoCrono('sostenido')">SOSTENIDO (CRONO)</button>
+   </div>
+   <div class="timer-sub" id="estadoCrono">PAUSA / DESCANSO · LISTO</div>
+   <div class="timer-display" id="pantallaCrono">01:30</div>
+
+   <div id="controlesPausa">
+    <label>Tiempos rápidos de pausa</label>
+    <div class="presets">
+     <button type="button" class="secondary" onclick="setSegundosPausa(30)">30s</button>
+     <button type="button" class="secondary" onclick="setSegundosPausa(60)">60s</button>
+     <button type="button" class="secondary" onclick="setSegundosPausa(90)">90s</button>
+     <button type="button" class="secondary" onclick="setSegundosPausa(120)">120s</button>
+    </div>
+    <label>Segundos personalizados de pausa</label>
+    <input id="segPersonalizado" type="number" min="1" max="900" value="90" onchange="setSegundosPausa(Number(this.value))">
+   </div>
+
+   <div class="timer-actions">
+    <button type="button" class="primary" onclick="iniciarCrono()">INICIAR</button>
+    <button type="button" class="secondary" onclick="pausarCrono()">PAUSAR</button>
+    <button type="button" class="secondary" onclick="reiniciarCrono()">REINICIAR</button>
+   </div>
   </div>
+
+  <h2>Notas y pautas de ejecución</h2>
   <div class="card">
-   <h2>Registros anteriores</h2>
-   <div id="pesosLista"></div>
+   <label>Ejercicio o pauta</label>
+   <input id="pautaTitulo" placeholder="Ej: Sentadilla pausa 3s abajo / Isométrico">
+   <label>Detalle de tiempos o notas</label>
+   <input id="pautaDetalle" placeholder="Ej: 3s bajada · 3s pausa · subir explosivo">
+   <button class="primary" onclick="guardarPauta()">GUARDAR PAUTA</button>
   </div>
- </section>
-
- <section id="historial" class="hidden">
-  <h2>Historial de entrenamientos</h2>
-  <div class="card" id="listaHistorial">
-   <div class="muted">Todavía no hay sesiones guardadas.</div>
-  </div>
- </section>
-</main>
-<script>
-const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-let pesos=leer("ft_pesos",[{valor:56.6,fecha:"Referencia inicial"}]);
-let entrenamientos=leer("ft_entrenamientos",[]);
-let sesion=[];
-
-function guardarDatos(){
- localStorage.setItem("ft_pesos",JSON.stringify(pesos));
- localStorage.setItem("ft_entrenamientos",JSON.stringify(entrenamientos));
-}
-function tab(id,btn){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
- actualizar();
-}
-function guardarEjercicio(){
- let nombre=document.getElementById("ejercicio").value.trim();
- let carga=Number(document.getElementById("carga").value);
- let series=Number(document.getElementById("series").value);
- let reps=document.getElementById("reps").value.trim();
- if(!nombre||!reps||!series||carga<0){alert("Completa los datos del ejercicio.");return}
- sesion.push({nombre,carga,series,reps});
- document.getElementById("ejercicio").value="";
- document.getElementById("carga").value="";
- document.getElementById("series").value="";
- document.getElementById("reps").value="";
- actualizar();
-}
-function finalizar(){
- if(!sesion.length){alert("Agrega al menos un ejercicio.");return}
- entrenamientos.unshift({fecha:new Date().toLocaleString("es-CL"),ejercicios:[...sesion]});
- sesion=[];
- guardarDatos();
- actualizar();
- alert("¡Entrenamiento guardado!");
-}
-function guardarPeso(){
- let valor=Number(document.getElementById("nuevoPeso").value);
- if(!valor||valor<20||valor>300){alert("Ingresa un peso válido.");return}
- pesos.unshift({valor,fecha:new Date().toLocaleDateString("es-CL")});
- document.getElementById("nuevoPeso").value="";
- guardarDatos();
- actualizar();
- alert("¡Peso registrado!");
-}
-function actualizar(){
- let actual=pesos[0]?.valor??56.6;
- document.getElementById("actual").textContent=actual+" kg";
- document.getElementById("pesoGrande").textContent=actual+" kg";
- document.getElementById("faltan").textContent=Math.max(0,62-actual).toFixed(1)+" kg";
- document.getElementById("total").textContent=entrenamientos.length;
- document.getElementById("ultimo").textContent=entrenamientos.length?
- entrenamientos[0].fecha:"Todavía no hay entrenamientos registrados.";
- document.getElementById("sesion").innerHTML=sesion.length?
- sesion.map(e=>`<div class="item"><b>${e.nombre}</b><br><span class="muted">${e.carga} kg · ${e.series} series · ${e.reps} repeticiones</span></div>`).join(""):"Aún no has agregado ejercicios.";
- document.getElementById("pesosLista").innerHTML=pesos.map(p=>`<div class="item"><b>${p.valor} kg</b><br><span class="muted">${p.fecha}</span></div>`).join("");
- document.getElementById("listaHistorial").innerHTML=entrenamientos.length?
- entrenamientos.map(t=>`<div class="item"><b>${t.fecha}</b>${t.ejercicios.map(e=>`<p>${e.nombre} · ${e.carga} kg · ${e.series} series · ${e.reps} reps</p>`).join("")}</div>`).join(""):"<div class='muted'>Todavía no hay sesiones guardadas.</div>";
-}
-actualizar();
-</script>
-</body>
-</html>
+  <div class="
+   
