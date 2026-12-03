@@ -8,33 +8,34 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0d0d0d;color:#f5f5f5;font-family:'Impact','Arial Black',sans-serif;padding-bottom:35px}
-header{padding:20px;background:#141414;border-bottom:3px solid #ff1a1a;text-align:center;box-shadow:0 4px 15px rgba(255,26,26,0.2)}
+header{padding:18px;background:#141414;border-bottom:3px solid #ff1a1a;text-align:center;box-shadow:0 4px 15px rgba(255,26,26,0.2)}
 .logo-container{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.logo-img{max-height:75px;margin-bottom:6px;filter:drop-shadow(0 0 8px rgba(255,26,26,0.6))}
-.logo-text{font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#ffffff;text-shadow:2px 2px 0px #ff1a1a,4px 4px 0px #000}
+.logo-img{max-height:72px;margin-bottom:5px;filter:drop-shadow(0 0 8px rgba(255,26,26,0.6))}
+.logo-text{font-size:23px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#ffffff;text-shadow:2px 2px 0px #ff1a1a,4px 4px 0px #000}
 .logo-text span{color:#ff1a1a}
-.sub{color:#a6a6a6;font-size:11px;margin-top:5px;font-family:Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
-main{max-width:650px;margin:auto;padding:18px;font-family:Arial,sans-serif}
-h2{font-size:20px;margin:8px 0 15px;text-transform:uppercase;letter-spacing:1px;color:#ff3333;border-left:4px solid #ff1a1a;padding-left:10px}
+.sub{color:#a6a6a6;font-size:11px;margin-top:4px;font-family:Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+main{max-width:680px;margin:auto;padding:16px;font-family:Arial,sans-serif}
+h2{font-size:19px;margin:8px 0 14px;text-transform:uppercase;letter-spacing:1px;color:#ff3333;border-left:4px solid #ff1a1a;padding-left:10px}
 h3{font-size:15px;margin:0 0 8px;text-transform:uppercase;color:#fff;letter-spacing:0.5px}
-.card{background:#171717;border:1px solid #2a2a2a;border-radius:12px;padding:17px;margin-bottom:15px;box-shadow:0 4px 10px rgba(0,0,0,0.5)}
+.card{background:#171717;border:1px solid #2a2a2a;border-radius:12px;padding:16px;margin-bottom:15px;box-shadow:0 4px 10px rgba(0,0,0,0.5)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#222;padding:15px;border-radius:10px;border-left:3px solid #ff1a1a;position:relative}
+.stat{background:#222;padding:14px;border-radius:10px;border-left:3px solid #ff1a1a;position:relative}
 .stat small{color:#999;font-size:11px;text-transform:uppercase;letter-spacing:0.5px}
 .stat strong{display:block;font-size:24px;margin-top:8px;color:#ffffff;font-family:'Impact',sans-serif}
 .stat .edit-btn-inline{position:absolute;top:10px;right:10px;background:none;border:none;color:#ff3333;cursor:pointer;font-size:14px}
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:20px}
-nav button{background:#222;color:#bbb;border:1px solid #333;padding:11px 2px;border-radius:8px;font-size:11px;font-weight:bold;text-transform:uppercase;cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:18px}
+nav button{background:#222;color:#bbb;border:1px solid #333;padding:11px 2px;border-radius:8px;font-size:10px;font-weight:bold;text-transform:uppercase;cursor:pointer}
 nav button.active{background:#ff1a1a;color:#fff;border-color:#ff1a1a;box-shadow:0 0 10px rgba(255,26,26,0.4)}
-input,select{width:100%;padding:11px;background:#0d0d0d;border:1px solid #444;border-radius:8px;color:white;margin:5px 0 12px;font-size:14px;font-family:Arial,sans-serif}
-input:focus,select:focus{border-color:#ff1a1a;outline:none}
+input,select,textarea{width:100%;padding:11px;background:#0d0d0d;border:1px solid #444;border-radius:8px;color:white;margin:5px 0 12px;font-size:14px;font-family:Arial,sans-serif}
+textarea{min-height:150px;line-height:1.45}
+input:focus,select:focus,textarea:focus{border-color:#ff1a1a;outline:none}
 label{font-size:12px;color:#ccc;text-transform:uppercase;letter-spacing:0.5px;font-weight:bold}
-button.primary{width:100%;padding:14px;background:#ff1a1a;color:#fff;border:0;border-radius:8px;font-weight:bold;font-size:14px;margin-top:5px;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 6px rgba(255,26,26,0.3)}
+button.primary{width:100%;padding:13px;background:#ff1a1a;color:#fff;border:0;border-radius:8px;font-weight:bold;font-size:13px;margin-top:5px;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 6px rgba(255,26,26,0.3)}
 button.primary:active{transform:scale(0.98)}
-button.secondary{padding:9px 12px;background:#2a2a2a;color:#eee;border:1px solid #444;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold}
+button.secondary{padding:9px 11px;background:#2a2a2a;color:#eee;border:1px solid #444;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold}
 button.secondary.active-mode{background:#ff1a1a;color:#fff;border-color:#ff1a1a}
 button.danger{padding:5px 9px;background:#ff1a1a22;color:#ff3333;border:1px solid #ff1a1a44;border-radius:6px;cursor:pointer;font-size:11px;text-transform:uppercase}
-.item{padding:14px 0;border-bottom:1px solid #2a2a2a;display:flex;justify-content:space-between;align-items:center}
+.item{padding:13px 0;border-bottom:1px solid #2a2a2a;display:flex;justify-content:space-between;align-items:center}
 .item:last-child{border:0}
 .item-info{flex-grow:1;padding-right:10px}
 .muted{color:#888;font-size:13px}
@@ -56,8 +57,16 @@ button.danger{padding:5px 9px;background:#ff1a1a22;color:#ff3333;border:1px soli
 .ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .ex-grid input{margin:3px 0 6px;padding:9px;font-size:13px}
 .ex-grid label{font-size:10px}
+.serie-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px;margin:4px 0 8px}
+.serie-box{background:#0b0b0b;border:1px solid #444;border-radius:8px;padding:8px 4px;text-align:center;color:#fff;font-size:14px;margin:0}
+.serie-box:focus{border-color:#ff1a1a;outline:none}
+.serie-lbl{display:block;font-size:10px;color:#999;text-align:center;margin-bottom:2px;text-transform:uppercase}
 .ex-timer{background:#1c1414;border:1px solid #522020;border-radius:8px;padding:10px;margin-top:8px;text-align:center}
 .ex-timer-val{font-size:28px;font-family:'Impact',sans-serif;color:#ff3333;letter-spacing:1px;margin:4px 0 8px}
+.comida-box{background:#121212;border:1px solid #2b2b2b;border-left:3px solid #ff1a1a;border-radius:10px;padding:12px;margin-bottom:12px}
+.comida-box h4{margin:0 0 6px;font-size:13px;color:#ff3333;text-transform:uppercase;letter-spacing:0.6px}
+.comida-box ul,.comida-box ol{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -72,7 +81,7 @@ button.danger{padding:5px 9px;background:#ff1a1a22;color:#ff3333;border:1px soli
  <nav>
   <button type="button" class="active" onclick="tab('inicio',this)">Inicio</button>
   <button type="button" onclick="tab('entreno',this)">Entrenar</button>
-  <button type="button" onclick="tab('pautas',this)">Pautas</button>
+  <button type="button" onclick="tab('comidas',this)">Comidas</button>
   <button type="button" onclick="tab('peso',this)">Peso</button>
   <button type="button" onclick="tab('historial',this)">Historial</button>
  </nav>
@@ -91,7 +100,7 @@ button.danger{padding:5px 9px;background:#ff1a1a22;color:#ff3333;border:1px soli
   </div>
   <div class="card" style="margin-top:15px">
    <h2>¡A por la mejor versión!</h2>
-   <p class="muted">Registra tus entrenamientos pesados, controla tus pausas y sostenidos, y sube tu peso corporal paso a paso.</p>
+   <p class="muted">Registra tus entrenamientos pesados, controla tus pausas y sostenidos, cumple tu pauta de comidas y sube tu peso corporal paso a paso.</p>
   </div>
   <div class="card">
    <h2>Último entrenamiento</h2>
@@ -116,27 +125,7 @@ button.danger{padding:5px 9px;background:#ff1a1a22;color:#ff3333;border:1px soli
    <button type="button" class="primary" style="margin-top:15px" onclick="finalizar()">FINALIZAR Y GUARDAR ENTRENAMIENTO</button>
   </div>
 
-  <h2>Agregar ejercicio extra</h2>
-  <div class="card">
-   <label>Nombre del ejercicio</label>
-   <input id="ejercicio" placeholder="Ej: Press de banca plano">
-   <label>Peso utilizado (kg)</label>
-   <input id="carga" type="number" step="0.5" placeholder="Ej: 14">
-   <label>Series</label>
-   <input id="series" type="number" placeholder="Ej: 3">
-   <label>Repeticiones / registro</label>
-   <input id="reps" placeholder="Ej: 12 / 12 / 12">
-   <label>¿Lleva cronómetro?</label>
-   <select id="conCrono">
-    <option value="no">No</option>
-    <option value="si">Sí (cronómetro integrado)</option>
-   </select>
-   <button type="button" class="secondary" style="width:100%;padding:12px" onclick="guardarEjercicio()">+ AGREGAR A LA SESIÓN</button>
-  </div>
- </section>
-
- <section id="pautas" class="hidden">
-  <h2>Cronómetro de pautas</h2>
+  <h2>Cronómetro de pausas y sostenidos</h2>
   <div class="card">
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
     <button type="button" id="btnModoPausa" class="secondary active-mode" onclick="setModoCrono('pausa')">PAUSA (REGRESIVA)</button>
@@ -164,17 +153,72 @@ button.danger{padding:5px 9px;background:#ff1a1a22;color:#ff3333;border:1px soli
    </div>
   </div>
 
-  <h2>Notas y pautas de ejecución</h2>
+  <h2>Agregar ejercicio extra</h2>
   <div class="card">
-   <label>Ejercicio o pauta</label>
-   <input id="pautaTitulo" placeholder="Ej: Sentadilla pausa 3s abajo / Isométrico">
-   <label>Detalle de tiempos o notas</label>
-   <input id="pautaDetalle" placeholder="Ej: 3s bajada · 3s pausa · subir explosivo">
-   <button type="button" class="primary" onclick="guardarPauta()">GUARDAR PAUTA</button>
+   <label>Nombre del ejercicio</label>
+   <input id="ejercicio" placeholder="Ej: Press de banca plano">
+   <label>Peso utilizado (kg)</label>
+   <input id="carga" type="number" step="0.5" placeholder="Ej: 14">
+   <label>Series</label>
+   <input id="series" type="number" placeholder="Ej: 4">
+   <label>Repeticiones / registro (o separa con /)</label>
+   <input id="reps" placeholder="Ej: 12 / 12 / 12 / 12">
+   <label>¿Lleva cronómetro?</label>
+   <select id="conCrono">
+    <option value="no">No</option>
+    <option value="si">Sí (cronómetro integrado)</option>
+   </select>
+   <button type="button" class="secondary" style="width:100%;padding:12px" onclick="guardarEjercicio()">+ AGREGAR A LA SESIÓN</button>
   </div>
+
+  <h2>Importar desde notas</h2>
   <div class="card">
-   <h2>Mis pautas guardadas</h2>
-   <div id="listaPautas" class="muted">Aún no has guardado pautas.</div>
+   <p class="muted" style="margin-top:0">Pega aquí tus registros en el formato de tus notas (<b>SEMANA 1 / 2 / 3</b>, días, series, pesos, repeticiones u <b>OBSERVACIONES</b>) y súbelos directo al historial.</p>
+   <label>Texto de tus notas</label>
+   <textarea id="textoNotas" placeholder="Pega aquí tu texto de notas..."></textarea>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <button type="button" class="primary" onclick="importarNotasDesdeTexto()">IMPORTAR AL HISTORIAL</button>
+    <button type="button" class="secondary" onclick="cargarNotasBaseEjemplo()">CARGAR NOTAS SEM 1–3</button>
+   </div>
+   <div id="estadoImportacion" class="muted" style="margin-top:10px"></div>
+  </div>
+ </section>
+
+ <section id="comidas" class="hidden">
+  <h2>Pauta de comidas semanal</h2>
+  <div class="card">
+   <div class="cal-grid" id="selectorComidaDia"></div>
+   <div id="detalleComidaDia"></div>
+  </div>
+
+  <h2>Recetas de almuerzos · Semana completa</h2>
+  <div class="card">
+   <div class="pill-row" id="selectorRecetaDia"></div>
+   <div id="detalleRecetaDia"></div>
+  </div>
+
+  <h2>Observaciones y consejos</h2>
+  <div class="card">
+   <div class="comida-box">
+    <h4>Observaciones de la pauta</h4>
+    <ul>
+     <li>Arroz, avena y fideos se pesan en seco.</li>
+     <li>Lentejas y porotos se pesan cocidos.</li>
+     <li>Pollo se pesa ya cocido.</li>
+     <li>Puedes repartir el desayuno y la once en dos momentos si te cuesta comer tanto de una vez.</li>
+     <li>Mantén agua durante el día.</li>
+     <li>Intenta dormir entre 7 y 9 horas.</li>
+    </ul>
+   </div>
+   <div class="comida-box" style="margin-bottom:0">
+    <h4>Consejos para ahorrar tiempo</h4>
+    <ul>
+     <li>Puedes cocinar arroz y legumbres para varios días y guardar porciones refrigeradas.</li>
+     <li>Cocina el pollo de una vez, separa porciones de 150 g y congélalas.</li>
+     <li>El jurel es una alternativa económica para variar el pollo.</li>
+     <li>Cebolla, zanahoria y repollo suelen servir para varias preparaciones.</li>
+    </ul>
+   </div>
   </div>
  </section>
 
@@ -204,63 +248,557 @@ button.danger{padding:5px 9px;background:#ff1a1a22;color:#ff3333;border:1px soli
 const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let pesos=leer("ft_pesos",[{valor:56.6,fecha:"Referencia inicial"}]);
 let entrenamientos=leer("ft_entrenamientos",[]);
-let pautas=leer("dp_pautas",[]);
 let metaPeso=Number(localStorage.getItem("dp_meta_peso")??62);
 let sesion=[];
 let nombreSesionActiva="";
 
+/* --- NOTAS BASE (SEM 1 - 3) --- */
+const NOTAS_BASE_USUARIO=`REGISTRO DE ENTRENAMIENTO — SEMANA 1
+
+Martes – Tirón
+Dominadas: 4 × 6-10.                            7, 6, 7, 6
+Remo con barra: 3 × 8-12.                   12, 12, 12
+Remo con mancuerna: 3 × 10.           15, 15, 15
+Curl de bíceps: 3 × 10-12.                   15, 15, 15
+Curl martillo: 2 × 12.                             15, 31
+
+Jueves – Piernas
+Sentadilla: 4 × 8-12.                         20, 20, 10, 10
+Peso muerto rumano: 3 × 10.         18, 20,  20
+Zancadas: 3 × 10.                             15, 10, 10
+Hip thrust: 3 × 12.                             10, 10, , 12
+Abdominales: 3 series.          2 x 12abdominal cruzado piernas al aire · 2 x 1 minuto plancha elevada
+
+Sábado – Cuerpo completo
+Press de pecho: 3 × 10.                40, 40, 40. Con estiramiento lateral al fallo de 10
+Dominadas: 3 × 6-10.                        7,  6,  8
+Sentadilla búlgara:  2 × 10.              10 ,10
+Elevaciones laterales: 3 × 15.          15,  15,  15
+Curl de bíceps: 2 × 12.                      12, 12
+Tríceps: 2 × 12.                                  15, 20
+
+REGISTRO DE ENTRENAMIENTO — SEMANA 2
+
+JUEVES — PIERNAS Y ABDOMEN
+Fecha: 26 - 11 - 26
+
+1. Sentadilla
+Peso: 7 kg por mancuerna (14 kg total)
+Objetivo: 4 series de 8-12 repeticiones
+Registro: 12 / 12 / 12 / 12
+
+2. Peso muerto rumano con barra
+Peso: 18 kg total
+Objetivo: 3 series de 8-12 repeticiones
+Registro: 12 / 12 / 12
+
+3. Zancadas
+Peso: 7 kg por mancuerna (14 kg total)
+Objetivo: 3 series de 10 repeticiones por pierna
+Registro: 12 / 10 / 10
+
+4. Hip thrust con barra
+Peso: 18 kg total
+Objetivo: 3 series de 10-12 repeticiones
+Registro: 10 / 10
+
+5. Plancha abdominal
+Objetivo: 3 series de 30-45 segundos
+Registro: 1:00 / 1:00 / 1:00
+
+SÁBADO — CUERPO COMPLETO
+Fecha: 28 - 11 -26
+
+1. Press de pecho con mancuernas
+Peso: 14 kg total
+Objetivo: 3 series de 8-12 repeticiones
+Registro: 12 / 12 / 12
+
+2. Dominadas
+Peso: corporal
+Objetivo: 3 series de 6-10 repeticiones
+Registro: 6 / 6 / 6
+
+3. Sentadilla búlgara
+Peso: 7 kg por mancuerna (14 kg total)
+Objetivo: 2 series de 10 repeticiones por pierna
+Registro:  10 (14 kg ) / 10 ( 8kg )
+
+4. Elevaciones laterales
+Peso: 8 kg total
+Objetivo: 3 series de 12-15 repeticiones
+Registro:  12 / 12 / 12
+
+5. Curl de bíceps
+Peso: 7 kg por mancuerna
+Objetivo: 2 series de 10-12 repeticiones
+Registro: 18 / 18
+
+6. Extensión de tríceps
+Peso: 7 kg en una mancuerna, sostenida con ambas manos
+Objetivo: 2 series de 10-12 repeticiones
+Registro:  12 / 12 · 6 suspendido en barra
+
+OBSERVACIONES
+Energía antes de entrenar: meh
+Molestias o dolores: estrés
+Notas: 10 de tríceps, 10 extensión de pecho con mancuerna
+
+REGISTRO DE ENTRENAMIENTO — SEMANA 3
+
+LUNES — EMPUJE
+Fecha: 2/12 1:44 AM terminé
+
+1. Press de pecho con mancuernas
+   Peso: 7 kg por mancuerna (14 kg total)
+   Objetivo: 3 series de 8-12 repeticiones
+   Registro: 12 / 12 / 12
+
+2. Flexiones
+   Peso: corporal
+   Objetivo: 3 series de 10-15 repeticiones
+   Registro: 15 / 12 / 12 (Nota: lo hice como "Myke")
+
+3. Press militar con mancuernas
+   Peso: 7 kg por mancuerna
+   Objetivo: 3 series de 8-12 repeticiones
+   Registro: 12 / 12 / 12
+
+4. Elevaciones laterales
+   Peso: 4 kg por mancuerna (8 kg total)
+   Objetivo: 3 series de 12-15 repeticiones
+   Registro: 12 / 12 / 12
+
+5. Extensión de tríceps
+   Peso: 7 kg en una mancuerna, sostenida con ambas manos
+   Objetivo: 3 series de 10-12 repeticiones
+   Registro: 12 / 12 / 12
+
+MARTES — TIRÓN
+
+Fecha: __________
+
+1. Dominadas
+   Peso: corporal
+   Objetivo: 4 series de 6-10 repeticiones
+   Registro: ___ / ___ / ___ / ___
+
+2. Remo con barra
+   Peso: 18 kg total
+   Objetivo: 3 series de 8-12 repeticiones
+   Registro: ___ / ___ / ___
+
+3. Remo con mancuerna
+   Peso: 7 kg por mancuerna
+   Objetivo: 3 series de 10-12 por brazo
+   Registro: ___ / ___ / ___
+
+4. Curl de bíceps
+   Peso: 8 kg por mancuerna (si puedes mantener buena técnica; si no, 7 kg)
+   Objetivo: 3 series de 10-12 repeticiones
+   Registro: ___ / ___ / ___
+
+5. Curl martillo
+   Peso: 7 kg por mancuerna
+   Objetivo: 2 series de 10-12 repeticiones
+   Registro: ___ / ___
+
+JUEVES — PIERNAS Y ABDOMEN
+
+Fecha: __________
+
+1. Sentadilla con dos mancuernas
+   Peso: 8 kg por mancuerna (16 kg total)
+   Objetivo: 4 series de 8-12 repeticiones
+   Registro: ___ / ___ / ___ / ___
+
+2. Peso muerto rumano con barra
+   Peso: 20 kg total
+   Objetivo: 3 series de 8-12 repeticiones
+   Registro: ___ / ___ / ___
+
+3. Zancadas con mancuernas
+   Peso: 7 kg por mancuerna (14 kg total)
+   Objetivo: 3 series de 10 por pierna
+   Registro: ___ / ___ / ___
+
+4. Hip thrust con barra
+   Peso: 18 kg total
+   Objetivo: 3 series de 10-12 repeticiones
+   Registro: ___ / ___ / ___
+
+5. Plancha abdominal
+   Peso: corporal
+   Objetivo: 3 series de 30-45 segundos
+   Registro: ___ / ___ / ___
+
+SÁBADO — CUERPO COMPLETO
+
+Fecha: __________
+
+1. Press de pecho con mancuernas
+   Peso: 8 kg por mancuerna (16 kg total)
+   Objetivo: 3 series de 8-12 repeticiones
+   Registro: ___ / ___ / ___
+
+2. Dominadas
+   Peso: corporal
+   Objetivo: 3 series de 6-10 repeticiones
+   Registro: ___ / ___ / ___
+
+3. Sentadilla búlgara
+   Peso: 4 kg por mancuerna (8 kg total)
+   Objetivo: 2 series de 10 por pierna
+   Registro: ___ / ___
+
+4. Elevaciones laterales
+   Peso: 4 kg por mancuerna (8 kg total)
+   Objetivo: 3 series de 12-15 repeticiones
+   Registro: ___ / ___ / ___
+
+5. Curl de bíceps
+   Peso: 8 kg por mancuerna (si puedes; si no, 7 kg)
+   Objetivo: 2 series de 10-12 repeticiones
+   Registro: ___ / ___
+
+6. Extensión de tríceps
+   Peso: 7 kg en una mancuerna, sostenida con ambas manos
+   Objetivo: 2 series de 10-12 repeticiones
+   Registro: ___ / ___
+
+OBSERVACIONES
+
+Energía antes de entrenar: __________
+
+Molestias o dolores: __________
+
+Horas de sueño: __________
+
+Notas: __________`;
+
+function cargarNotasBaseEjemplo(){
+ document.getElementById("textoNotas").value=NOTAS_BASE_USUARIO;
+ document.getElementById("estadoImportacion").textContent="Notas de Semana 1–3 cargadas en el cuadro. Toca IMPORTAR AL HISTORIAL.";
+}
+
+function extraerPesoKg(texto){
+ if(!texto)return 0;
+ const totalMatch=texto.match(/(\d+(?:[.,]\d+)?)\s*kg\s*total/i);
+ if(totalMatch)return Number(totalMatch[1].replace(",","."));
+ const numMatch=texto.match(/(\d+(?:[.,]\d+)?)\s*kg/i);
+ return numMatch?Number(numMatch[1].replace(",",".")):0;
+}
+
+function limpiarRepeticiones(str){
+ if(!str)return "";
+ const limpio=str.replace(/_{2,}/g,"").trim();
+ if(!limpio || /^[\/\s·,]+$/.test(limpio))return "";
+ return limpio;
+}
+
+function parsearNotasEntrenamiento(rawText){
+ const lines=rawText.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>0);
+ let semanaActual="SIN SEMANA";
+ let sesionActual=null;
+ let ejercicioActual=null;
+ const sesiones=[];
+
+ const cerrarEjercicio=()=>{
+  if(ejercicioActual && sesionActual){
+   const repsFinal=limpiarRepeticiones(ejercicioActual.reps);
+   if(repsFinal || ejercicioActual.series>0){
+    sesionActual.ejercicios.push({
+     nombre:ejercicioActual.nombre,
+     carga:ejercicioActual.carga,
+     series:ejercicioActual.series,
+     reps:repsFinal||"Sin registrar"
+    });
+   }
+   ejercicioActual=null;
+  }
+ };
+
+ const cerrarSesion=()=>{
+  cerrarEjercicio();
+  if(sesionActual && sesionActual.ejercicios.length>0){
+   sesiones.push(sesionActual);
+   sesionActual=null;
+  }
+ };
+
+ for(const line of lines){
+  const semMatch=line.match(/SEMANA\s*\d+/i);
+  if(semMatch) semanaActual=semMatch[0].toUpperCase();
+
+  if(/^OBSERVACIONES$/i.test(line)){
+   cerrarEjercicio();
+   continue;
+  }
+  if(sesionActual && /^(Energía|Molestias|Horas de sueño|Notas)\s*:?/i.test(line)){
+   const val=line.replace(/^(Energía antes de entrenar|Molestias o dolores|Horas de sueño|Notas)\s*:?\s*/i,"").replace(/_{2,}/g,"").trim();
+   if(val) sesionActual.observaciones.push(`${line.split(":")[0]}: ${val}`);
+   continue;
+  }
+
+  const esDiaHeader=/^(LUNES|MARTES|MIÉRCOLES|MIERCOLES|JUEVES|VIERNES|SÁBADO|SABADO|DOMINGO)\s*[–—-]/i.test(line);
+  if(esDiaHeader){
+   cerrarSesion();
+   sesionActual={
+    titulo:`${line} (${semanaActual})`,
+    fecha:semanaActual,
+    ejercicios:[],
+    observaciones:[]
+   };
+   continue;
+  }
+
+  if(sesionActual && /^Fecha\s*:/i.test(line)){
+   const fVal=line.replace(/^Fecha\s*:\s*/i,"").replace(/_{2,}/g,"").trim();
+   if(fVal) sesionActual.fecha=fVal;
+   continue;
+  }
+
+  const numExMatch=line.match(/^\d+\.\s*(.+)$/);
+  if(numExMatch && sesionActual){
+   cerrarEjercicio();
+   ejercicioActual={
+    nombre:numExMatch[1].trim(),
+    carga:0,
+    series:1,
+    reps:""
+   };
+   continue;
+  }
+
+  if(ejercicioActual){
+   if(/^Peso\s*:/i.test(line)){
+    const pStr=line.replace(/^Peso\s*:\s*/i,"").trim();
+    ejercicioActual.carga=extraerPesoKg(pStr);
+    continue;
+   }
+   if(/^Objetivo\s*:/i.test(line)){
+    const oStr=line.replace(/^Objetivo\s*:\s*/i,"").trim();
+    const sMatch=oStr.match(/(\d+)\s*series/i);
+    if(sMatch) ejercicioActual.series=Number(sMatch[1]);
+    continue;
+   }
+   if(/^Registro\s*:/i.test(line)){
+    const rStr=limpiarRepeticiones(line.replace(/^Registro\s*:\s*/i,""));
+    if(rStr) ejercicioActual.reps=rStr;
+    continue;
+   }
+   const extraLimpieza=limpiarRepeticiones(line);
+   if(extraLimpieza){
+    ejercicioActual.reps=ejercicioActual.reps?`${ejercicioActual.reps} · ${extraLimpieza}`:extraLimpieza;
+   }
+   continue;
+  }
+
+  if(sesionActual && line.includes(":")){
+   const idx=line.indexOf(":");
+   const izq=line.slice(0,idx).trim();
+   const der=line.slice(idx+1).trim();
+   const sMatch=izq.match(/(\d+)\s*[×xX]/);
+   const series=sMatch?Number(sMatch[1]):1;
+   const nombreLimpio=izq.replace(/,?\s*\d+\s*[×xX]\s*[^,]+/,"").trim()||izq;
+   sesionActual.ejercicios.push({
+    nombre:nombreLimpio,
+    carga:0,
+    series,
+    reps:limpiarRepeticiones(der)||"Registrado"
+   });
+  }
+ }
+ cerrarSesion();
+ return sesiones;
+}
+
+function importarNotasDesdeTexto(){
+ const raw=document.getElementById("textoNotas").value.trim();
+ if(!raw){alert("Pega primero tus notas en el cuadro.");return}
+ const parseadas=parsearNotasEntrenamiento(raw);
+ if(!parseadas.length){
+  document.getElementById("estadoImportacion").textContent="No se detectaron sesiones con ejercicios. Revisa el formato o carga las notas de ejemplo.";
+  return;
+ }
+ parseadas.forEach((s,idx)=>{
+  const obsTexto=s.observaciones.length?` [Obs: ${s.observaciones.join(" | ")}]`:"" ;
+  entrenamientos.unshift({
+   id:Date.now()+idx,
+   titulo:s.titulo+obsTexto,
+   fecha:s.fecha||semanaActualFallback(),
+   ejercicios:s.ejercicios
+  });
+ });
+ guardarDatos();
+ actualizar();
+ document.getElementById("estadoImportacion").textContent=`Se importaron ${parseadas.length} sesión(es) al Historial.`;
+}
+
+function semanaActualFallback(){
+ return new Date().toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit",year:"numeric"});
+}
+
+/* --- PAUTA DE COMIDAS Y RECETAS --- */
+const PLAN_COMIDAS={
+ lun:{
+  dia:"Lunes",
+  desayuno:["100 g de avena.","400 ml de leche entera.","1 plátano.","20 g de mantequilla de maní.","2 huevos."],
+  almuerzo:["120 g de arroz (peso seco).","150 g de pollo cocido.","Verduras.","1 cucharada de aceite."],
+  once:["150 g de pan.","3 huevos.","300 ml de leche.","1 plátano.","20 g de maní."],
+  recetaTitulo:"LUNES – Arroz con pollo",
+  ingredientes:["120 g de arroz (en seco).","150 g de pollo cocido.","Verduras a gusto.","1 cucharada de aceite.","Ajo, sal y aliños."],
+  preparacion:["Cocina el arroz en agua con sal.","Corta el pollo en trozos pequeños.","En un sartén agrega aceite, ajo y el pollo.","Incorpora las verduras y aliña a gusto.","Sirve junto al arroz."]
+ },
+ mar:{
+  dia:"Martes",
+  desayuno:["100 g de avena.","400 ml de leche.","1 plátano.","20 g de mantequilla de maní.","2 huevos."],
+  almuerzo:["120 g de fideos (peso seco).","1 tarro de jurel.","Salsa de tomate.","Verduras."],
+  once:["150 g de pan.","3 huevos.","300 ml de leche.","1 plátano.","20 g de maní."],
+  recetaTitulo:"MARTES – Fideos con jurel",
+  ingredientes:["120 g de fideos (en seco).","1 tarro de jurel.","Salsa de tomate.","Cebolla o zanahoria (opcional).","Aliños a gusto."],
+  preparacion:["Cocina los fideos en agua con sal.","Sofríe la cebolla o zanahoria.","Agrega la salsa de tomate.","Incorpora el jurel desmenuzado.","Mezcla con los fideos y sirve."]
+ },
+ mie:{
+  dia:"Miércoles",
+  desayuno:["100 g de avena.","400 ml de leche.","1 plátano.","20 g de mantequilla de maní.","2 huevos."],
+  almuerzo:["300 g de lentejas cocidas.","80 g de arroz (peso seco).","2 huevos.","Verduras."],
+  once:["150 g de pan.","3 huevos.","300 ml de leche.","1 plátano.","20 g de maní."],
+  recetaTitulo:"MIÉRCOLES – Lentejas con arroz y huevo",
+  ingredientes:["300 g de lentejas cocidas.","80 g de arroz (en seco).","2 huevos.","Cebolla, zanahoria y ajo.","Aliños a gusto."],
+  preparacion:["Cocina el arroz por separado.","Sofríe la cebolla, zanahoria y ajo.","Agrega las lentejas cocidas y un poco de agua.","Incorpora los aliños y cocina unos minutos.","Cuece los huevos y sírvelos junto a las lentejas y el arroz."]
+ },
+ jue:{
+  dia:"Jueves",
+  desayuno:["100 g de avena.","400 ml de leche.","1 plátano.","20 g de mantequilla de maní.","2 huevos."],
+  almuerzo:["400 g de papas.","150 g de pollo cocido.","Verduras.","1 cucharada de aceite."],
+  once:["150 g de pan.","3 huevos.","300 ml de leche.","1 plátano.","20 g de maní."],
+  recetaTitulo:"JUEVES – Pollo con papas",
+  ingredientes:["400 g de papas.","150 g de pollo cocido.","Verduras a gusto.","1 cucharada de aceite.","Ajo, sal y orégano."],
+  preparacion:["Pela y corta las papas.","Cocínalas en agua hasta que estén blandas.","En un sartén agrega aceite, ajo y pollo.","Incorpora las verduras y aliña.","Sirve el pollo acompañado de las papas."]
+ },
+ vie:{
+  dia:"Viernes",
+  desayuno:["100 g de avena.","400 ml de leche.","1 plátano.","20 g de mantequilla de maní.","2 huevos."],
+  almuerzo:["120 g de arroz (peso seco).","1 tarro de jurel.","150 g de porotos cocidos.","Verduras."],
+  once:["150 g de pan.","3 huevos.","300 ml de leche.","1 plátano.","20 g de maní."],
+  recetaTitulo:"VIERNES – Arroz con jurel y porotos",
+  ingredientes:["120 g de arroz (en seco).","1 tarro de jurel.","150 g de porotos cocidos.","Verduras a gusto.","Aliños."],
+  preparacion:["Cocina el arroz.","Calienta los porotos con un poco de agua y aliños.","Desmenuza el jurel.","Mezcla el jurel con los porotos.","Sirve acompañado del arroz y verduras."]
+ },
+ sab:{
+  dia:"Sábado",
+  desayuno:["100 g de avena.","400 ml de leche.","1 plátano.","20 g de mantequilla de maní.","2 huevos."],
+  almuerzo:["120 g de fideos (peso seco).","150 g de pollo cocido.","Salsa de tomate.","Verduras."],
+  once:["150 g de pan.","3 huevos.","300 ml de leche.","1 plátano.","20 g de maní."],
+  recetaTitulo:"SÁBADO – Fideos con pollo",
+  ingredientes:["120 g de fideos (en seco).","150 g de pollo cocido.","Salsa de tomate.","Cebolla y ajo.","Aliños a gusto."],
+  preparacion:["Cocina los fideos en agua con sal.","Sofríe la cebolla y el ajo.","Agrega el pollo cortado en trozos.","Incorpora la salsa de tomate y los aliños.","Mezcla con los fideos y sirve."]
+ },
+ dom:{
+  dia:"Domingo",
+  desayuno:["100 g de avena.","400 ml de leche.","1 plátano.","20 g de mantequilla de maní.","2 huevos."],
+  almuerzo:["300 g de porotos cocidos.","300 g de papas.","2 huevos.","Verduras."],
+  once:["150 g de pan.","3 huevos.","300 ml de leche.","1 plátano.","20 g de maní."],
+  recetaTitulo:"DOMINGO – Porotos con papas y huevo",
+  ingredientes:["300 g de porotos cocidos.","300 g de papas.","2 huevos.","Cebolla, zapallo o zanahoria (opcional).","Aliños a gusto."],
+  preparacion:["Pela y corta las papas en cubos.","Cocínalas en agua hasta que estén blandas.","Agrega los porotos cocidos y las verduras.","Incorpora los aliños y deja cocinar unos minutos.","Cuece los huevos y sírvelos junto a los porotos."]
+ }
+};
+
+const ORDEN_DIAS=["lun","mar","mie","jue","vie","sab","dom"];
+const MAP_JS_DIA={0:"dom",1:"lun",2:"mar",3:"mie",4:"jue",5:"vie",6:"sab"};
+let diaSeleccionado=MAP_JS_DIA[new Date().getDay()]||"lun";
+let diaComidaSeleccionado=MAP_JS_DIA[new Date().getDay()]||"lun";
+let diaRecetaSeleccionado=MAP_JS_DIA[new Date().getDay()]||"lun";
+
+function seleccionarDiaComida(k){diaComidaSeleccionado=k;renderComidas()}
+function seleccionarDiaReceta(k){diaRecetaSeleccionado=k;renderRecetas()}
+
+function renderComidas(){
+ const grid=document.getElementById("selectorComidaDia");
+ const det=document.getElementById("detalleComidaDia");
+ if(!grid||!det)return;
+ grid.innerHTML=ORDEN_DIAS.map(k=>{
+  const d=PLAN_COMIDAS[k];
+  const sel=k===diaComidaSeleccionado;
+  return `<div class="cal-day has-rutina ${sel?"selected":""}" onclick="seleccionarDiaComida('${k}')"><small>${d.dia.slice(0,3)}</small><strong>${d.dia.slice(0,3)}</strong></div>`;
+ }).join("");
+ const d=PLAN_COMIDAS[diaComidaSeleccionado];
+ det.innerHTML=`
+  <h3>${d.dia.toUpperCase()}</h3>
+  <div class="comida-box"><h4>Desayuno</h4><ul>${d.desayuno.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="comida-box"><h4>Almuerzo</h4><ul>${d.almuerzo.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="comida-box" style="margin-bottom:0"><h4>Once</h4><ul>${d.once.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ `;
+}
+
+function renderRecetas(){
+ const pills=document.getElementById("selectorRecetaDia");
+ const det=document.getElementById("detalleRecetaDia");
+ if(!pills||!det)return;
+ pills.innerHTML=ORDEN_DIAS.map(k=>{
+  const d=PLAN_COMIDAS[k];
+  const active=k===diaRecetaSeleccionado?"active-mode":"";
+  return `<button type="button" class="secondary ${active}" onclick="seleccionarDiaReceta('${k}')">${d.dia.slice(0,3)}</button>`;
+ }).join("");
+ const r=PLAN_COMIDAS[diaRecetaSeleccionado];
+ det.innerHTML=`
+  <h3>${r.recetaTitulo}</h3>
+  <div class="comida-box"><h4>Ingredientes</h4><ul>${r.ingredientes.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="comida-box" style="margin-bottom:0"><h4>Preparación</h4><ol>${r.preparacion.map(x=>`<li>${x}</li>`).join("")}</ol></div>
+ `;
+}
+
+/* --- RUTINAS SEMANA 3 --- */
 const RUTINAS_SEMANA_3={
  lun:{
   dia:"Lunes",titulo:"LUNES — EMPUJE",meta:"3 series · 8-12 reps (Flexiones 10-15)",
   ejercicios:[
-   {nombre:"Press de pecho con mancuernas (7 kg c/u · 14 kg total)",carga:14,series:3,reps:"12 / 12 / 12",nota:"Obj: 8-12 reps",crono:false},
-   {nombre:"Flexiones (estilo Myke)",carga:0,series:3,reps:"15 / 12 / 12",nota:"Obj: 10-15 reps · corporal",crono:false},
-   {nombre:"Press militar con mancuernas (7 kg c/u)",carga:7,series:3,reps:"12 / 12 / 12",nota:"Obj: 8-12 reps",crono:false},
-   {nombre:"Elevaciones laterales (4 kg c/u · 8 kg total)",carga:8,series:3,reps:"12 / 12 / 12",nota:"Obj: 12-15 reps",crono:false},
-   {nombre:"Extensión de tríceps (7 kg a 2 manos)",carga:7,series:3,reps:"12 / 12 / 12",nota:"Obj: 10-12 reps",crono:false}
+   {nombre:"Press de pecho con mancuernas (7 kg c/u · 14 kg total)",carga:14,series:3,repsArr:["12","12","12"],nota:"Obj: 8-12 reps",crono:false},
+   {nombre:"Flexiones (estilo Myke)",carga:0,series:3,repsArr:["15","12","12"],nota:"Obj: 10-15 reps · corporal",crono:false},
+   {nombre:"Press militar con mancuernas (7 kg c/u)",carga:7,series:3,repsArr:["12","12","12"],nota:"Obj: 8-12 reps",crono:false},
+   {nombre:"Elevaciones laterales (4 kg c/u · 8 kg total)",carga:8,series:3,repsArr:["12","12","12"],nota:"Obj: 12-15 reps",crono:false},
+   {nombre:"Extensión de tríceps (7 kg a 2 manos)",carga:7,series:3,repsArr:["12","12","12"],nota:"Obj: 10-12 reps",crono:false}
   ]
  },
  mar:{
   dia:"Martes",titulo:"MARTES — TIRÓN",meta:"Dominadas 4x6-10 · Remo/Curl 3x8-12 · Martillo 2x10-12",
   ejercicios:[
-   {nombre:"Dominadas",carga:0,series:4,reps:"",nota:"Obj: 4 series de 6-10 reps · corporal",crono:false},
-   {nombre:"Remo con barra (18 kg total)",carga:18,series:3,reps:"",nota:"Obj: 3 series de 8-12 reps",crono:false},
-   {nombre:"Remo con mancuerna (7 kg c/u)",carga:7,series:3,reps:"",nota:"Obj: 3 series de 10-12 por brazo",crono:false},
-   {nombre:"Curl de bíceps (8 kg c/u · o 7 kg)",carga:8,series:3,reps:"",nota:"Obj: 3 series de 10-12 reps",crono:false},
-   {nombre:"Curl martillo (7 kg c/u)",carga:7,series:2,reps:"",nota:"Obj: 2 series de 10-12 reps",crono:false}
+   {nombre:"Dominadas",carga:0,series:4,repsArr:["","","",""],nota:"Obj: 4 series de 6-10 reps · corporal",crono:false},
+   {nombre:"Remo con barra (18 kg total)",carga:18,series:3,repsArr:["","",""],nota:"Obj: 3 series de 8-12 reps",crono:false},
+   {nombre:"Remo con mancuerna (7 kg c/u)",carga:7,series:3,repsArr:["","",""],nota:"Obj: 3 series de 10-12 por brazo",crono:false},
+   {nombre:"Curl de bíceps (8 kg c/u · o 7 kg)",carga:8,series:3,repsArr:["","",""],nota:"Obj: 3 series de 10-12 reps",crono:false},
+   {nombre:"Curl martillo (7 kg c/u)",carga:7,series:2,repsArr:["",""],nota:"Obj: 2 series de 10-12 reps",crono:false}
   ]
  },
  mie:{dia:"Miércoles",titulo:"MIÉRCOLES — DESCANSO / RECUPERACIÓN",meta:"Recuperación activa o movilidad",ejercicios:[]},
  jue:{
   dia:"Jueves",titulo:"JUEVES — PIERNAS Y ABDOMEN",meta:"Sentadilla 4x8-12 · RDL/Zancadas/Hip Thrust 3x8-12 · Plancha 3x30-45s",
   ejercicios:[
-   {nombre:"Sentadilla con dos mancuernas (8 kg c/u · 16 kg total)",carga:16,series:4,reps:"",nota:"Obj: 4 series de 8-12 reps",crono:false},
-   {nombre:"Peso muerto rumano con barra (20 kg total)",carga:20,series:3,reps:"",nota:"Obj: 3 series de 8-12 reps",crono:false},
-   {nombre:"Zancadas con mancuernas (7 kg c/u · 14 kg total)",carga:14,series:3,reps:"",nota:"Obj: 3 series de 10 por pierna",crono:false},
-   {nombre:"Hip thrust con barra (18 kg total)",carga:18,series:3,reps:"",nota:"Obj: 3 series de 10-12 reps",crono:false},
-   {nombre:"Plancha abdominal",carga:0,series:3,reps:"",nota:"Obj: 3 series de 30-45 segundos",crono:true}
+   {nombre:"Sentadilla con dos mancuernas (8 kg c/u · 16 kg total)",carga:16,series:4,repsArr:["","","",""],nota:"Obj: 4 series de 8-12 reps",crono:false},
+   {nombre:"Peso muerto rumano con barra (20 kg total)",carga:20,series:3,repsArr:["","",""],nota:"Obj: 3 series de 8-12 reps",crono:false},
+   {nombre:"Zancadas con mancuernas (7 kg c/u · 14 kg total)",carga:14,series:3,repsArr:["","",""],nota:"Obj: 3 series de 10 por pierna",crono:false},
+   {nombre:"Hip thrust con barra (18 kg total)",carga:18,series:3,repsArr:["","",""],nota:"Obj: 3 series de 10-12 reps",crono:false},
+   {nombre:"Plancha abdominal",carga:0,series:3,repsArr:["","",""],nota:"Obj: 3 series de 30-45 segundos",crono:true}
   ]
  },
  vie:{dia:"Viernes",titulo:"VIERNES — DESCANSO / RECUPERACIÓN",meta:"Recuperación o ajuste de pautas",ejercicios:[]},
  sab:{
   dia:"Sábado",titulo:"SÁBADO — CUERPO COMPLETO",meta:"Press 3x8-12 · Dominadas 3x6-10 · Búlgara 2x10/pierna · Laterales 3x12-15",
   ejercicios:[
-   {nombre:"Press de pecho con mancuernas (8 kg c/u · 16 kg total)",carga:16,series:3,reps:"",nota:"Obj: 3 series de 8-12 reps",crono:false},
-   {nombre:"Dominadas",carga:0,series:3,reps:"",nota:"Obj: 3 series de 6-10 reps · corporal",crono:false},
-   {nombre:"Sentadilla búlgara (4 kg c/u · 8 kg total)",carga:8,series:2,reps:"",nota:"Obj: 2 series de 10 por pierna",crono:false},
-   {nombre:"Elevaciones laterales (4 kg c/u · 8 kg total)",carga:8,series:3,reps:"",nota:"Obj: 3 series de 12-15 reps",crono:false},
-   {nombre:"Curl de bíceps (8 kg c/u · o 7 kg)",carga:8,series:2,reps:"",nota:"Obj: 2 series de 10-12 reps",crono:false},
-   {nombre:"Extensión de tríceps (7 kg a 2 manos)",carga:7,series:2,reps:"",nota:"Obj: 2 series de 10-12 reps",crono:false}
+   {nombre:"Press de pecho con mancuernas (8 kg c/u · 16 kg total)",carga:16,series:3,repsArr:["","",""],nota:"Obj: 3 series de 8-12 reps",crono:false},
+   {nombre:"Dominadas",carga:0,series:3,repsArr:["","",""],nota:"Obj: 3 series de 6-10 reps · corporal",crono:false},
+   {nombre:"Sentadilla búlgara (4 kg c/u · 8 kg total)",carga:8,series:2,repsArr:["",""],nota:"Obj: 2 series de 10 por pierna",crono:false},
+   {nombre:"Elevaciones laterales (4 kg c/u · 8 kg total)",carga:8,series:3,repsArr:["","",""],nota:"Obj: 3 series de 12-15 reps",crono:false},
+   {nombre:"Curl de bíceps (8 kg c/u · o 7 kg)",carga:8,series:2,repsArr:["",""],nota:"Obj: 2 series de 10-12 reps",crono:false},
+   {nombre:"Extensión de tríceps (7 kg a 2 manos)",carga:7,series:2,repsArr:["",""],nota:"Obj: 2 series de 10-12 reps",crono:false}
   ]
  },
  dom:{dia:"Domingo",titulo:"DOMINGO — DESCANSO",meta:"Descanso y preparación de la semana",ejercicios:[]}
 };
 
-const ORDEN_DIAS=["lun","mar","mie","jue","vie","sab","dom"];
-const MAP_JS_DIA={0:"dom",1:"lun",2:"mar",3:"mie",4:"jue",5:"vie",6:"sab"};
-let diaSeleccionado=MAP_JS_DIA[new Date().getDay()]||"lun";
 let cronosEjercicio={};
-
 function toggleCronoEjercicio(index){
  if(!sesion[index])return;
  sesion[index].crono=!sesion[index].crono;
@@ -295,10 +833,18 @@ function reiniciarCronoEjercicio(index){
  actualizar();
 }
 function resetCronosEjercicio(){
- Object.keys(cronosEjercicio).forEach(k=>{if(cronosEjercicio[k]?.interval)clearInterval(cronosEjercicio[k].interval)});
+  Object.keys(cronosEjercicio).forEach(k=>{if(cronosEjercicio[k]?.interval)clearInterval(cronosEjercicio[k].interval)});
  cronosEjercicio={};
 }
 function seleccionarDia(key){diaSeleccionado=key;renderCalendario()}
+
+function ajustarArregloSeries(arr,numSeries){
+ const n=Math.max(1,Math.min(12,Number(numSeries)||1));
+ const copia=[...(arr||[])];
+ while(copia.length<n)copia.push("");
+ return copia.slice(0,n);
+}
+
 function iniciarRutinaDia(key){
  const r=RUTINAS_SEMANA_3[key];
  if(!r)return;
@@ -306,21 +852,42 @@ function iniciarRutinaDia(key){
  nombreSesionActiva=r.titulo;
  sesion=r.ejercicios.map((e,idx)=>{
   if(e.crono)cronosEjercicio[idx]={seg:0,running:false,interval:null};
-  return {nombre:e.nombre,carga:e.carga,series:e.series,reps:e.reps,nota:e.nota||"",crono:!!e.crono};
+  return {
+   nombre:e.nombre,
+   carga:e.carga,
+   series:e.series,
+   repsArr:ajustarArregloSeries(e.repsArr,e.series),
+   nota:e.nota||"",
+   crono:!!e.crono
+  };
  });
  actualizar();
  document.getElementById("tituloSesionActiva").scrollIntoView({behavior:"smooth"});
 }
+
 function limpiarSesion(){
  if(sesion.length&&!confirm("¿Limpiar la sesión actual?"))return;
  resetCronosEjercicio();sesion=[];nombreSesionActiva="";actualizar();
 }
+
 function actualizarCampoSesion(index,campo,valor){
  if(!sesion[index])return;
- if(campo==="carga")sesion[index].carga=Number(valor);
- else if(campo==="series")sesion[index].series=Number(valor);
- else if(campo==="reps")sesion[index].reps=valor;
+ if(campo==="carga"){
+  sesion[index].carga=Number(valor);
+ }else if(campo==="series"){
+  const n=Math.max(1,Math.min(12,Number(valor)||1));
+  sesion[index].series=n;
+  sesion[index].repsArr=ajustarArregloSeries(sesion[index].repsArr,n);
+  actualizar();
+ }
 }
+
+function actualizarSerieRep(exIdx,serieIdx,valor){
+ if(!sesion[exIdx])return;
+ sesion[exIdx].repsArr=ajustarArregloSeries(sesion[exIdx].repsArr,sesion[exIdx].series);
+ sesion[exIdx].repsArr[serieIdx]=valor.trim();
+}
+
 function renderCalendario(){
  const grid=document.getElementById("calendarioSemana");
  const det=document.getElementById("detalleDiaCalendario");
@@ -330,7 +897,10 @@ function renderCalendario(){
  }).join("");
  const r=RUTINAS_SEMANA_3[diaSeleccionado];
  if(r.ejercicios.length){
-  det.innerHTML=`<h3>${r.titulo}</h3><p class="muted" style="margin:0 0 10px">${r.meta}</p><div class="muted" style="margin-bottom:12px">${r.ejercicios.map((e,i)=>`<div>${i+1}. <b>${e.nombre}</b> · ${e.series} series${e.reps?` · <i>${e.reps}</i>`:""}</div>`).join("")}</div><button type="button" class="primary" onclick="iniciarRutinaDia('${diaSeleccionado}')">INICIAR ENTRENAMIENTO</button>`;
+  det.innerHTML=`<h3>${r.titulo}</h3><p class="muted" style="margin:0 0 10px">${r.meta}</p><div class="muted" style="margin-bottom:12px">${r.ejercicios.map((e,i)=>{
+   const prev=(e.repsArr||[]).filter(Boolean).join(" / ");
+   return `<div>${i+1}. <b>${e.nombre}</b> · ${e.series} series${prev?` · <i>${prev}</i>`:""}</div>`;
+  }).join("")}</div><button type="button" class="primary" onclick="iniciarRutinaDia('${diaSeleccionado}')">INICIAR ENTRENAMIENTO</button>`;
  }else{
   det.innerHTML=`<h3>${r.titulo}</h3><p class="muted" style="margin:0 0 12px">${r.meta}</p><button type="button" class="secondary" style="width:100%" onclick="iniciarRutinaDia('lun')">CARGAR RUTINA DE LUNES (EMPUJE)</button>`;
  }
@@ -384,16 +954,11 @@ function reiniciarCrono(){
  document.getElementById("estadoCrono").textContent=modoCrono==="pausa"?"PAUSA / DESCANSO · LISTO":"TIEMPO SOSTENIDO · LISTO";
  renderCrono();
 }
-function guardarPauta(){
- let titulo=document.getElementById("pautaTitulo").value.trim(),detalle=document.getElementById("pautaDetalle").value.trim();
- if(!titulo){alert("Escribe el nombre del ejercicio o pauta.");return}
- pautas.unshift({id:Date.now(),titulo,detalle});localStorage.setItem("dp_pautas",JSON.stringify(pautas));
- document.getElementById("pautaTitulo").value="";document.getElementById("pautaDetalle").value="";actualizar();
-}
-function borrarPauta(id){if(confirm("¿Eliminar esta pauta?")){pautas=pautas.filter(p=>p.id!==id);localStorage.setItem("dp_pautas",JSON.stringify(pautas));actualizar()}}
+
 function guardarDatos(){
- localStorage.setItem("ft_pesos",JSON.stringify(pesos));localStorage.setItem("ft_entrenamientos",JSON.stringify(entrenamientos));
- localStorage.setItem("dp_meta_peso",metaPeso);localStorage.setItem("dp_pautas",JSON.stringify(pautas));
+ localStorage.setItem("ft_pesos",JSON.stringify(pesos));
+ localStorage.setItem("ft_entrenamientos",JSON.stringify(entrenamientos));
+ localStorage.setItem("dp_meta_peso",metaPeso);
 }
 function tab(id,btn){
  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
@@ -406,10 +971,11 @@ function cambiarMeta(){
  if(nueva&&nueva>30&&nueva<200){metaPeso=nueva;guardarDatos();actualizar()}else if(nueva){alert("Por favor introduce un peso realista.")}
 }
 function guardarEjercicio(){
- let nombre=document.getElementById("ejercicio").value.trim(),carga=Number(document.getElementById("carga").value),series=Number(document.getElementById("series").value),reps=document.getElementById("reps").value.trim(),crono=document.getElementById("conCrono").value==="si";
- if(!nombre||!series||carga<0){alert("Completa nombre, series y peso válido.");return}
+ let nombre=document.getElementById("ejercicio").value.trim(),carga=Number(document.getElementById("carga").value),series=Math.max(1,Math.min(12,Number(document.getElementById("series").value)||1)),repsRaw=document.getElementById("reps").value.trim(),crono=document.getElementById("conCrono").value==="si";
+ if(!nombre||carga<0){alert("Completa el nombre del ejercicio y un peso válido.");return}
  if(!nombreSesionActiva)nombreSesionActiva="SESIÓN PERSONALIZADA";
- sesion.push({nombre,carga,series,reps,nota:"",crono});
+ const inicialArr=repsRaw?repsRaw.split(/[\/,]/).map(x=>x.trim()):[];
+ sesion.push({nombre,carga,series,repsArr:ajustarArregloSeries(inicialArr,series),nota:"",crono});
  document.getElementById("ejercicio").value="";document.getElementById("carga").value="";document.getElementById("series").value="";document.getElementById("reps").value="";document.getElementById("conCrono").value="no";
  actualizar();
 }
@@ -421,7 +987,11 @@ function borrarEjercicioSesion(index){
 }
 function finalizar(){
  if(!sesion.length){alert("Inicia una rutina o agrega al menos un ejercicio primero.");return}
- const limpia=sesion.map(e=>({nombre:e.nombre,carga:e.carga||0,series:e.series||1,reps:e.reps||"Completado"}));
+ const limpia=sesion.map(e=>{
+  const arr=ajustarArregloSeries(e.repsArr,e.series);
+  const textoReps=arr.some(Boolean)?arr.map(x=>x||"-").join(" / "):"Completado";
+  return {nombre:e.nombre,carga:e.carga||0,series:e.series||1,reps:textoReps};
+ });
  entrenamientos.unshift({id:Date.now(),titulo:nombreSesionActiva||"Entrenamiento",fecha:new Date().toLocaleString("es-CL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}),ejercicios:limpia});
  resetCronosEjercicio();sesion=[];nombreSesionActiva="";guardarDatos();actualizar();
  alert("¡Entrenamiento completado y guardado en el historial!");
@@ -447,12 +1017,14 @@ function actualizar(){
  document.getElementById("total").textContent=entrenamientos.length;
  document.getElementById("ultimo").textContent=entrenamientos.length?`${entrenamientos[0].titulo?entrenamientos[0].titulo+" · ":""}${entrenamientos[0].fecha}`:"Sin entrenamientos registrados.";
  renderCalendario();
+ renderComidas();
+ renderRecetas();
  document.getElementById("tituloSesionActiva").textContent=nombreSesionActiva||"Sin sesión iniciada";
  document.getElementById("sesion").innerHTML=sesion.length?sesion.map((e,i)=>{
   const cState=cronosEjercicio[i]||{seg:0,running:false};
-  return `<div class="ex-card"><div class="flex-between"><div><b>${i+1}. ${e.nombre}</b>${e.nota?`<div class="muted" style="font-size:11px;margin-top:2px">${e.nota}</div>`:""}</div><div style="display:flex;gap:6px"><button type="button" class="secondary" onclick="toggleCronoEjercicio(${i})">⏱️</button><button type="button" class="danger" onclick="borrarEjercicioSesion(${i})">X</button></div></div><div class="ex-grid"><div><label>Kg</label><input type="number" step="0.5" value="${e.carga}" onchange="actualizarCampoSesion(${i},'carga',this.value)"></div><div><label>Series</label><input type="number" value="${e.series}" onchange="actualizarCampoSesion(${i},'series',this.value)"></div></div><div><label>Repeticiones / tiempo hecho</label><input type="text" placeholder="Ej: 12 / 12 / 10 o 40s / 35s / 30s" value="${e.reps||""}" onchange="actualizarCampoSesion(${i},'reps',this.value)"></div>${e.crono?`<div class="ex-timer"><div class="muted" style="font-size:11px;text-transform:uppercase">Cronómetro del ejercicio</div><div class="ex-timer-val" id="exTimerVal_${i}">${formatearTiempo(cState.seg)}</div><div class="timer-actions"><button type="button" class="primary" style="padding:9px;font-size:12px" onclick="iniciarCronoEjercicio(${i})">INICIAR</button><button type="button" class="secondary" onclick="pausarCronoEjercicio(${i})">PAUSAR</button><button type="button" class="secondary" onclick="reiniciarCronoEjercicio(${i})">00:00</button></div></div>`:""}</div>`;
+  const arr=ajustarArregloSeries(e.repsArr,e.series);
+  return `<div class="ex-card"><div class="flex-between"><div><b>${i+1}. ${e.nombre}</b>${e.nota?`<div class="muted" style="font-size:11px;margin-top:2px">${e.nota}</div>`:""}</div><div style="display:flex;gap:6px"><button type="button" class="secondary" onclick="toggleCronoEjercicio(${i})">⏱️</button><button type="button" class="danger" onclick="borrarEjercicioSesion(${i})">X</button></div></div><div class="ex-grid"><div><label>Kg</label><input type="number" step="0.5" value="${e.carga}" onchange="actualizarCampoSesion(${i},'carga',this.value)"></div><div><label>Series</label><input type="number" min="1" max="12" value="${e.series}" onchange="actualizarCampoSesion(${i},'series',this.value)"></div></div><div><label>Repeticiones / tiempo por serie</label><div class="serie-boxes">${arr.map((val,sIdx)=>`<div><span class="serie-lbl">S${sIdx+1}</span><input type="text" class="serie-box" placeholder="12" value="${val}" onchange="actualizarSerieRep(${i},${sIdx},this.value)"></div>`).join("")}</div></div>${e.crono?`<div class="ex-timer"><div class="muted" style="font-size:11px;text-transform:uppercase">Cronómetro del ejercicio</div><div class="ex-timer-val" id="exTimerVal_${i}">${formatearTiempo(cState.seg)}</div><div class="timer-actions"><button type="button" class="primary" style="padding:9px;font-size:12px" onclick="iniciarCronoEjercicio(${i})">INICIAR</button><button type="button" class="secondary" onclick="pausarCronoEjercicio(${i})">PAUSAR</button><button type="button" class="secondary" onclick="reiniciarCronoEjercicio(${i})">00:00</button></div></div>`:""}</div>`;
  }).join(""):"Toca un día del calendario y presiona INICIAR ENTRENAMIENTO, o agrega un ejercicio manual abajo.";
- document.getElementById("listaPautas").innerHTML=pautas.length?pautas.map(p=>`<div class="item"><div class="item-info"><b>${p.titulo}</b><br><span class="muted">${p.detalle||"Sin detalle adicional"}</span></div><button type="button" class="danger" onclick="borrarPauta(${p.id})">Borrar</button></div>`).join(""):"Aún no has guardado pautas.";
  document.getElementById("pesosLista").innerHTML=pesos.map(p=>`<div class="item"><div class="item-info"><b>${p.valor} kg</b><br><span class="muted">${p.fecha}</span></div>${p.fecha!=="Referencia inicial"?`<button type="button" class="danger" onclick="borrarPeso(${p.id})">Borrar</button>`:""}</div>`).join("");
  document.getElementById("listaHistorial").innerHTML=entrenamientos.length?entrenamientos.map(t=>`<div class="card" style="margin:0 0 10px 0;border-left:3px solid #ff1a1a"><div class="flex-between" style="border-bottom:1px solid #333;padding-bottom:8px;margin-bottom:8px"><div><b>${t.titulo?t.titulo+" · ":""}📅 ${t.fecha}</b></div><button type="button" class="danger" onclick="borrarEntrenamiento(${t.id})">Eliminar</button></div>${t.ejercicios.map(e=>`<p style="margin:4px 0;font-size:14px">🏋️ <b>${e.nombre}</b>: ${e.carga}kg · ${e.series} series · (${e.reps||"Sin reps"})</p>`).join("")}</div>`).join(""):"<div class='muted'>No hay sesiones guardadas todavía.</div>";
 }
